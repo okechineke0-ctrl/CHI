@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12366f"/>
+      <stop offset="1" stop-color="#071e43"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3d88a" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#dcae42" stop-opacity=".05"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="1260" cy="290" r="290" fill="none" stroke="#f1d17c" stroke-opacity=".12" stroke-width="2"/>
+  <circle cx="1260" cy="290" r="220" fill="none" stroke="#f1d17c" stroke-opacity=".09" stroke-width="2"/>
+  <path d="M1110 900V610l150-150 150 150v290z" fill="#091d40" fill-opacity=".7"/>
+  <path d="M1260 460L1110 610h300z" fill="url(#glow)" opacity=".22"/>
+  <path d="M1180 900V640l80-80 80 80v260z" fill="#c9a64a" fill-opacity=".09"/>
+  <path d="M1260 560v340" stroke="#f1d17c" stroke-opacity=".16" stroke-width="3"/>
+  <path d="M1040 900V690l220-220 220 220v210z" fill="none" stroke="#f1d17c" stroke-opacity=".09" stroke-width="2"/>
+</svg>

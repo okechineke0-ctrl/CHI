@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#12366f" />
+    <meta
+      name="description"
+      content="Christ Heritage International — raising people of purpose, faith and service."
+    />
+    <title>Christ Heritage International</title>
+    <link rel="icon" href="assets/logo.jpg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="#top" aria-label="Christ Heritage International home">
+          <img src="assets/logo.jpg" alt="Christ Heritage International" />
+        </a>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span class="sr-only">Open navigation</span>
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+          <a class="active" href="#top">Home</a>
+          <a href="#about">About</a>
+          <a href="#ministries">Ministries</a>
+          <a href="#visit">Visit</a>
+          <a class="nav-cta" href="#connect">Get connected</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-shade"></div>
+        <div class="container hero-content">
+          <p class="eyebrow">Christ Heritage International</p>
+          <h1>Discover purpose.<br />Live the heritage.</h1>
+          <p class="hero-copy">
+            A Christ-centred community committed to worship, discipleship,
+            family and the transformation of lives.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#visit">Plan your visit</a>
+            <a class="button button-ghost" href="#about">Discover who we are</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="welcome" id="about">
+        <div class="container welcome-grid">
+          <div class="welcome-art">
+            <img src="assets/logo.jpg" alt="" />
+          </div>
+          <div class="welcome-copy">
+            <p class="eyebrow dark">Welcome</p>
+            <h2>A place to belong, grow and become.</h2>
+            <p>
+              We are a vibrant family of believers rooted in Christ and called
+              to live with faith, excellence and compassion in every generation.
+            </p>
+            <div class="values">
+              <div>
+                <strong>Faith</strong>
+                <span>Christ at the centre</span>
+              </div>
+              <div>
+                <strong>Community</strong>
+                <span>Connected with purpose</span>
+              </div>
+              <div>
+                <strong>Service</strong>
+                <span>Impact beyond the walls</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ministries" id="ministries">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow dark">Life together</p>
+              <h2>Find your place</h2>
+            </div>
+            <p>Meaningful community, practical discipleship and opportunities to serve.</p>
+          </div>
+
+          <div class="card-grid">
+            <article class="card">
+              <span class="card-number">01</span>
+              <h3>Families &amp; Children</h3>
+              <p>Building strong homes and helping young people know and follow Christ.</p>
+              <a href="#connect" aria-label="Learn about Families and Children">Explore <span>→</span></a>
+            </article>
+            <article class="card">
+              <span class="card-number">02</span>
+              <h3>Youth &amp; Young Adults</h3>
+              <p>Equipping the next generation to lead with courage, wisdom and purpose.</p>
+              <a href="#connect" aria-label="Learn about Youth and Young Adults">Explore <span>→</span></a>
+            </article>
+            <article class="card">
+              <span class="card-number">03</span>
+              <h3>Outreach &amp; Service</h3>
+              <p>Serving practical needs and extending the love of Christ in our community.</p>
+              <a href="#connect" aria-label="Learn about Outreach and Service">Explore <span>→</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="visit" id="visit">
+        <div class="container visit-grid">
+          <div>
+            <p class="eyebrow">Come as you are</p>
+            <h2>We would love to welcome you.</h2>
+          </div>
+          <div class="visit-details">
+            <div>
+              <span>Service Times</span>
+              <strong>Sunday · 9:00 AM</strong>
+            </div>
+            <a class="button button-light" href="#connect">Plan your visit</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="connect" id="connect">
+        <div class="container connect-grid">
+          <div>
+            <p class="eyebrow dark">Stay connected</p>
+            <h2>Your next step can begin today.</h2>
+          </div>
+          <form class="connect-form">
+            <label>
+              <span class="sr-only">Email address</span>
+              <input type="email" name="email" placeholder="Email address" required />
+            </label>
+            <button class="button button-primary" type="submit">Join our community</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-grid">
+        <a class="brand footer-brand" href="#top" aria-label="Christ Heritage International home">
+          <img src="assets/logo.jpg" alt="Christ Heritage International" />
+        </a>
+        <p>Christ-centred. Community-focused. Globally minded.</p>
+        <p class="copyright">&copy; <span id="year"></span> Christ Heritage International</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
