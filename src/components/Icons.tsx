@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { LOGO_ASSET_PATH } from '../data/siteContent';
 
 interface BrandLogoProps {
@@ -8,28 +7,20 @@ interface BrandLogoProps {
 
 /**
  * Renders the user-uploaded Christ Heritage International logo directly from
- * /assets/aistudio/grok_1797948166317_65e0f5ad.jpg. If the asset cannot be loaded,
- * falls back cleanly to a bespoke royal-blue and gold crest SVG matching the emblem.
+ * /assets/aistudio/grok_1797948166317_65e0f5ad.jpg.
  */
 export function BrandLogo({ variant = 'header', customLogoUrl }: BrandLogoProps) {
-  const [imageError, setImageError] = useState(false);
   const src = customLogoUrl || LOGO_ASSET_PATH;
-  const showFallback = imageError && !customLogoUrl;
 
   if (variant === 'footer') {
     return (
       <div className="inline-flex items-center gap-3.5">
         <div className="flex h-14 w-16 shrink-0 items-center justify-center rounded-lg bg-white p-1.5 shadow-sm ring-1 ring-[#c9a55c]/40">
-          {showFallback ? (
-            <FallbackCrestSvg className="h-full w-full" />
-          ) : (
-            <img
-              src={src}
-              alt="Christ Heritage International emblem"
-              className="h-full w-full object-contain"
-              onError={() => setImageError(true)}
-            />
-          )}
+          <img
+            src={src}
+            alt="Christ Heritage International emblem"
+            className="h-full w-full object-contain"
+          />
         </div>
         <div className="flex flex-col leading-none">
           <span className="font-serif text-[16px] font-semibold tracking-[0.06em] text-white whitespace-nowrap">
@@ -46,16 +37,11 @@ export function BrandLogo({ variant = 'header', customLogoUrl }: BrandLogoProps)
   return (
     <div className="inline-flex items-center gap-2 sm:gap-2.5 xl:gap-3 shrink-0">
       <div className="flex h-9 w-11 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white sm:h-10 sm:w-12 xl:h-11 xl:w-14">
-        {showFallback ? (
-          <FallbackCrestSvg className="h-full w-full" />
-        ) : (
-          <img
-            src={src}
-            alt="Christ Heritage International logo"
-            className="h-full w-full object-contain"
-            onError={() => setImageError(true)}
-          />
-        )}
+        <img
+          src={src}
+          alt="Christ Heritage International logo"
+          className="h-full w-full object-contain"
+        />
       </div>
       <div className="flex flex-col leading-none">
         <span className="font-serif text-[13.5px] font-semibold tracking-[0.04em] text-[#0b1d35] whitespace-nowrap sm:text-[14.5px] xl:text-[17px] xl:tracking-[0.05em]">
@@ -66,74 +52,6 @@ export function BrandLogo({ variant = 'header', customLogoUrl }: BrandLogoProps)
         </span>
       </div>
     </div>
-  );
-}
-
-function FallbackCrestSvg({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 120 100"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
-    >
-      {/* Golden rays behind cross */}
-      <g stroke="#d6b672" strokeWidth="2" strokeLinecap="round" opacity="0.85">
-        <line x1="60" y1="6" x2="60" y2="2" />
-        <line x1="44" y1="12" x2="36" y2="5" />
-        <line x1="76" y1="12" x2="84" y2="5" />
-        <line x1="36" y1="22" x2="26" y2="17" />
-        <line x1="84" y1="22" x2="94" y2="17" />
-        <line x1="35" y1="32" x2="24" y2="33" />
-        <line x1="85" y1="32" x2="96" y2="33" />
-      </g>
-      {/* Cross */}
-      <path
-        d="M52 7H68V23H84V37H68V56H52V37H36V23H52V7Z"
-        fill="#00338d"
-        stroke="#c9a55c"
-        strokeWidth="2.5"
-        strokeLinejoin="round"
-      />
-      {/* Subtle cross inner glow */}
-      <circle cx="60" cy="30" r="6" fill="#38bdf8" opacity="0.45" />
-      {/* Flanking silhouettes representing global community */}
-      <circle cx="24" cy="36" r="4" fill="#00338d" />
-      <path d="M18 48C20 42 28 42 30 48L24 58L18 48Z" fill="#00338d" />
-      <circle cx="96" cy="36" r="4" fill="#00338d" />
-      <path d="M90 48C92 42 100 42 102 48L96 58L90 48Z" fill="#00338d" />
-      <circle cx="21" cy="56" r="3.5" fill="#00338d" />
-      <path d="M16 66C19 60 27 60 30 67L26 75L16 66Z" fill="#00338d" />
-      <circle cx="99" cy="56" r="3.5" fill="#00338d" />
-      <path d="M90 67C93 60 101 60 104 66L94 75L90 67Z" fill="#00338d" />
-      {/* Heart frame */}
-      <path
-        d="M60 80C60 80 35 67 35 49C35 40 42.5 34.5 50 34.5C54.8 34.5 58.2 37.2 60 40.2C61.8 37.2 65.2 34.5 70 34.5C77.5 34.5 85 40 85 49C85 67 60 80 60 80Z"
-        fill="#0b254f"
-        stroke="#c9a55c"
-        strokeWidth="2.8"
-        strokeLinejoin="round"
-      />
-      {/* Open Bible */}
-      <path
-        d="M45 48C50 46 55 47 60 50C65 47 70 46 75 48V65C70 63 65 64 60 67C55 64 50 63 45 65V48Z"
-        fill="#fffaf0"
-        stroke="#c9a55c"
-        strokeWidth="1.8"
-        strokeLinejoin="round"
-      />
-      <line x1="60" y1="50" x2="60" y2="67" stroke="#c9a55c" strokeWidth="1.4" />
-      {/* Ribbon Banner */}
-      <path
-        d="M14 82Q60 75 106 82L109 91Q60 84 11 91Z"
-        fill="#002b75"
-        stroke="#c9a55c"
-        strokeWidth="1.8"
-        strokeLinejoin="round"
-      />
-      <path d="M24 85Q60 81 96 85" stroke="#e5cea0" strokeWidth="1" opacity="0.75" />
-    </svg>
   );
 }
 
