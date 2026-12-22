@@ -1,30 +1,39 @@
 import { FormEvent, ReactNode, useEffect, useState } from 'react';
 import {
   ArrowRight,
-  Calendar,
+  BookOpen,
   CheckCircle2,
-  FileText,
-  Mail,
+  Copy,
+  HeartHandshake,
+  Landmark,
   MapPin,
+  MessageCircle,
   Phone,
   Search,
   X,
 } from 'lucide-react';
 import {
-  DONATION_AMOUNTS,
-  DONATION_DESIGNATIONS,
-  MINISTRIES,
+  buildWhatsAppLink,
   ModalKey,
-  RESOURCES,
+  ORGANIZATION_INFO,
+  OUTREACH_FOCUS_AREAS,
+  PARTNER_GROUPS,
+  PARTNERSHIP_AREAS,
+  SCRIPTURE_ANCHORS,
   SEARCH_ENTRIES,
-  UPCOMING_EVENTS,
+  WHAT_WE_DO_ITEMS,
 } from '../data/siteContent';
 import {
-  formatCurrencyUSD,
+  loadContactRecords,
+  SavedContactRecord,
+  saveContactRecord,
+} from '../utils/recordStore';
+import {
+  formatRecordDate,
   normalizeSearchQuery,
-  validateDonation,
-  validateInquiry,
+  validateContactSubmission,
 } from '../utils/validation';
+import { PartnershipForm } from './PartnershipForm';
 
 interface ModalContainerProps {
   title: string;
@@ -111,97 +120,151 @@ export function SiteModals({
 
   switch (activeModal) {
     case 'donate':
-      return <DonateModal onClose={onClose} />;
+      return <FinancialGivingModal onClose={onClose} />;
     case 'partner':
-      return <PartnerModal onClose={onClose} />;
+      return (
+        <ModalContainer
+          title="Become a Partner"
+          subtitle="Provide your Name, Address, Phone Number, and express how you would like to partner."
+          onClose={onClose}
+          maxWidthClass="max-w-2xl"
+        >
+          <PartnershipForm source="partnership" />
+        </ModalContainer>
+      );
     case 'contact':
       return <ContactModal onClose={onClose} />;
     case 'ministries':
       return (
         <ModalContainer
-          title="Our Ministries"
-          subtitle="Fellowship, discipleship, leadership development, and compassionate service."
+          title="What We Do & Partnership Directory"
+          subtitle="Using the spiritual gift and truth (1 Corinthians 2:12, Ephesians 4:7–8) to equip God's people and build up the body of Christ."
           onClose={onClose}
           maxWidthClass="max-w-2xl"
         >
-          <div className="grid gap-4 sm:grid-cols-2">
-            {MINISTRIES.map((ministry) => (
-              <div
-                key={ministry.id}
-                className="flex flex-col rounded-xl border border-[#e6e1d7] bg-[#faf8f4] p-5"
-              >
-                <p className="text-xs font-medium text-[#b18b3f]">{ministry.schedule}</p>
-                <h3 className="mt-1.5 font-serif text-lg font-semibold text-[#0b1d35]">
-                  {ministry.title}
-                </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-[#4c5767]">
-                  {ministry.description}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => onOpenModal('contact')}
-                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0b1d35] transition-colors hover:text-[#b18b3f]"
+          <div className="space-y-6">
+            <div className="grid gap-4 sm:grid-cols-2">
+              {WHAT_WE_DO_ITEMS.map((item) => (
+                <div
+                  key={item.id}
+                  className="flex flex-col rounded-xl border border-[#e6e1d7] bg-[#faf8f4] p-5"
                 >
-                  <span>Request ministry info</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
+                  <p className="text-[11px] font-medium tracking-[0.04em] text-[#a88339]">
+                    {item.scripture}
+                  </p>
+                  <h3 className="mt-1.5 font-serif text-lg font-semibold text-[#0b1d35]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-[#4c5767]">
+                    {item.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="grid gap-5 border-t border-[#e9e2d5] pt-5 sm:grid-cols-2">
+              <div>
+                <h3 className="text-xs font-semibold tracking-[0.14em] text-[#a88339]">
+                  WHO WE PARTNER WITH
+                </h3>
+                <ul className="mt-2.5 space-y-1.5 text-sm text-[#313d4f]">
+                  {PARTNER_GROUPS.map((group) => (
+                    <li key={group} className="flex items-start gap-2">
+                      <span
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#c7a359]"
+                        aria-hidden="true"
+                      />
+                      <span>{group}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            ))}
+              <div>
+                <h3 className="text-xs font-semibold tracking-[0.14em] text-[#a88339]">
+                  AREAS OF PARTNERSHIP
+                </h3>
+                <ul className="mt-2.5 space-y-1.5 text-sm text-[#313d4f]">
+                  {PARTNERSHIP_AREAS.map((area) => (
+                    <li key={area} className="flex items-start gap-2">
+                      <span
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#c7a359]"
+                        aria-hidden="true"
+                      />
+                      <span>{area}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => onOpenModal('partner')}
+              className="inline-flex min-h-10 items-center gap-2 rounded-md bg-[#0a1b30] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#16345c]"
+            >
+              <HeartHandshake className="h-4 w-4 text-[#d5b672]" aria-hidden="true" />
+              <span>Specify How to Partner</span>
+            </button>
           </div>
         </ModalContainer>
       );
     case 'events':
       return (
         <ModalContainer
-          title="Upcoming Events"
-          subtitle="Join our global fellowship for worship, leadership forums, and retreats."
+          title="Outreaches & Ministry Focus"
+          subtitle="Where Christ Heritage International extends compassionate care, truth, and partnership."
           onClose={onClose}
         >
           <div className="space-y-4">
-            {UPCOMING_EVENTS.map((event) => (
+            {OUTREACH_FOCUS_AREAS.map((outreach) => (
               <div
-                key={event.id}
+                key={outreach.id}
                 className="rounded-xl border border-[#e6e1d7] bg-[#faf8f4] p-5"
               >
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[#b18b3f]">
-                  <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{event.date}</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="text-[#5b6472]">{event.location}</span>
-                </div>
-                <h3 className="mt-1.5 font-serif text-lg font-semibold text-[#0b1d35]">
-                  {event.title}
+                <p className="text-xs font-medium tracking-[0.04em] text-[#a88339]">
+                  {outreach.focus}
+                </p>
+                <h3 className="mt-1 font-serif text-lg font-semibold text-[#0b1d35]">
+                  {outreach.title}
                 </h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-[#4c5767]">
-                  {event.summary}
+                  {outreach.summary}
                 </p>
               </div>
             ))}
+            <button
+              type="button"
+              onClick={() => onOpenModal('partner')}
+              className="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-[#0a1b30] transition-colors hover:text-[#a88339]"
+            >
+              <span>Partner in an outreach</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
           </div>
         </ModalContainer>
       );
     case 'resources':
       return (
         <ModalContainer
-          title="Resources & Reports"
-          subtitle="Foundational documents, annual stewardship updates, and study guides."
+          title="Guiding Scriptures & Foundations"
+          subtitle="All scriptural foundations anchoring Christ Heritage International (CHI)."
           onClose={onClose}
+          maxWidthClass="max-w-2xl"
         >
           <div className="space-y-3.5">
-            {RESOURCES.map((item) => (
+            {SCRIPTURE_ANCHORS.map((item) => (
               <div
                 key={item.id}
                 className="flex items-start gap-3.5 rounded-xl border border-[#e6e1d7] bg-[#faf8f4] p-4"
               >
-                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-[#b18b3f] ring-1 ring-[#e6e1d7]">
-                  <FileText className="h-4 w-4" aria-hidden="true" />
+                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-[#a88339] ring-1 ring-[#e6e1d7]">
+                  <BookOpen className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="text-xs font-medium text-[#b18b3f]">{item.category}</p>
-                  <h3 className="font-serif text-base font-semibold text-[#0b1d35]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 text-sm text-[#4c5767]">{item.summary}</p>
+                  <p className="text-xs font-semibold tracking-[0.04em] text-[#a88339]">
+                    {item.reference} · {item.theme}
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-[#313d4f]">{item.text}</p>
                 </div>
               </div>
             ))}
@@ -220,26 +283,35 @@ export function SiteModals({
       return (
         <ModalContainer
           title="Privacy Policy"
-          subtitle="How Christ Heritage International respects and protects your information."
+          subtitle="How Christ Heritage International handles your information."
           onClose={onClose}
         >
           <div className="space-y-3 text-sm leading-relaxed text-[#4c5767]">
             <p>
-              We collect only the information you voluntarily submit through newsletter
-              sign-ups, ministry inquiries, or stewardship pledge forms. We do not sell,
-              rent, or share personal contact records with external marketers.
+              Partnership details, contact messages, newsletter emails, and uploaded
+              photographs entered on this site are stored locally in your browser so your
+              records remain accessible to you without third-party tracking.
             </p>
             <p>
-              Photos uploaded into the preview spaces on this page are stored locally in
-              your browser and are never transmitted to an external server.
-            </p>
-            <p>
-              For data removal or privacy questions, contact our administrative office at{' '}
+              When you choose to send your partnership details or message via WhatsApp, the
+              details are shared directly with Christ Heritage International at{' '}
               <a
-                href="mailto:info@christheritage.org"
+                href={ORGANIZATION_INFO.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="font-medium text-[#0b1d35] underline decoration-[#c9a55c]"
               >
-                info@christheritage.org
+                {ORGANIZATION_INFO.whatsappDisplay}
+              </a>
+              .
+            </p>
+            <p>
+              For any privacy question, call{' '}
+              <a
+                href={ORGANIZATION_INFO.phoneHref}
+                className="font-medium text-[#0b1d35] underline decoration-[#c9a55c]"
+              >
+                {ORGANIZATION_INFO.phoneDisplay}
               </a>
               .
             </p>
@@ -255,14 +327,15 @@ export function SiteModals({
         >
           <div className="space-y-3 text-sm leading-relaxed text-[#4c5767]">
             <p>
-              Content published by Christ Heritage International is provided for ministry,
-              fellowship, and informational purposes. Please attribute excerpts appropriately
-              when sharing study guides or stewardship reports.
+              All ministry history, vision, mission, scripture foundations, and contact
+              information published here represent Christ Heritage International (CHI), a
+              Pentecostal-based faith body of Christ.
             </p>
             <p>
-              Giving pledges and partnership forms submitted inside this web application
-              record demonstration confirmation receipts only. Official tax-deductible
-              contributions are finalized through our verified finance office.
+              Financial contributions are made directly to the designated Zenith Bank
+              account listed on this site ({ORGANIZATION_INFO.bankAccount.accountName} ·{' '}
+              {ORGANIZATION_INFO.bankAccount.accountNumber}). This website does not
+              process card payments directly.
             </p>
           </div>
         </ModalContainer>
@@ -270,531 +343,311 @@ export function SiteModals({
   }
 }
 
-function DonateModal({ onClose }: { onClose: () => void }) {
-  const [frequency, setFrequency] = useState<'once' | 'monthly'>('monthly');
-  const [amount, setAmount] = useState<number>(100);
-  const [customAmount, setCustomAmount] = useState<string>('');
-  const [designation, setDesignation] = useState<string>(DONATION_DESIGNATIONS[0]);
-  const [fullName, setFullName] = useState('');
-  const [email, setEmail] = useState('');
-  const [error, setError] = useState<string | null>(null);
-  const [receipt, setReceipt] = useState<{
-    reference: string;
-    amount: number;
-    frequency: 'once' | 'monthly';
-    designation: string;
-    fullName: string;
-  } | null>(null);
+function FinancialGivingModal({ onClose }: { onClose: () => void }) {
+  const [copied, setCopied] = useState(false);
 
-  const selectedAmount = customAmount.trim() ? Number(customAmount) : amount;
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    const check = validateDonation({
-      amount: selectedAmount,
-      frequency,
-      designation,
-      fullName,
-      email,
-    });
-    if (!check.valid) {
-      setError(check.error ?? 'Please review the gift details.');
-      return;
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(ORGANIZATION_INFO.bankAccount.accountNumber);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Ignore clipboard failures.
     }
-    setError(null);
-    setReceipt({
-      reference: `CHI-${String(Math.floor(100000 + Math.random() * 900000))}`,
-      amount: selectedAmount,
-      frequency,
-      designation,
-      fullName: fullName.trim(),
-    });
   };
-
-  if (receipt) {
-    return (
-      <ModalContainer title="Pledge Recorded" onClose={onClose}>
-        <div className="py-2 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#f6f3ee] text-[#b18b3f]">
-            <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
-          </div>
-          <h3 className="mt-4 font-serif text-xl font-semibold text-[#0b1d35]">
-            Thank you, {receipt.fullName}
-          </h3>
-          <p className="mt-2 text-sm text-[#4c5767]">
-            Your{' '}
-            <strong className="text-[#0b1d35] tabular-nums">
-              {formatCurrencyUSD(receipt.amount)}{' '}
-              {receipt.frequency === 'monthly' ? 'monthly' : 'one-time'}
-            </strong>{' '}
-            pledge toward <strong>{receipt.designation}</strong> has been recorded.
-          </p>
-          <p className="mt-2 text-xs text-[#667080] tabular-nums">
-            Reference: {receipt.reference} · Demo confirmation (no card charged)
-          </p>
-          <button
-            type="button"
-            onClick={onClose}
-            className="mt-6 min-h-10 rounded-md bg-[#0b1d35] px-6 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#16345c]"
-          >
-            Return to Homepage
-          </button>
-        </div>
-      </ModalContainer>
-    );
-  }
 
   return (
     <ModalContainer
-      title="Support Our Mission"
-      subtitle="Every gift fuels discipleship, leadership training, and compassionate outreach."
+      title="Financial Contributions & Giving"
+      subtitle="“Your partnership not only financially is an eternal investment with eternal and physical rewards.” — Revelation 3:8"
       onClose={onClose}
+      maxWidthClass="max-w-2xl"
     >
-      <form onSubmit={handleSubmit} noValidate className="space-y-5">
-        <div className="grid grid-cols-2 gap-1 rounded-lg bg-[#f6f3ee] p-1">
-          <button
-            type="button"
-            onClick={() => setFrequency('once')}
-            className={`min-h-9 rounded-md text-sm font-medium transition-colors ${
-              frequency === 'once'
-                ? 'bg-white text-[#0b1d35] shadow-xs'
-                : 'text-[#5b6472] hover:text-[#0b1d35]'
-            }`}
-          >
-            One-Time Gift
-          </button>
-          <button
-            type="button"
-            onClick={() => setFrequency('monthly')}
-            className={`min-h-9 rounded-md text-sm font-medium transition-colors ${
-              frequency === 'monthly'
-                ? 'bg-white text-[#0b1d35] shadow-xs'
-                : 'text-[#5b6472] hover:text-[#0b1d35]'
-            }`}
-          >
-            Monthly Partner
-          </button>
-        </div>
+      <div className="space-y-6">
+        <div className="rounded-xl bg-gradient-to-br from-[#0a1b30] via-[#0e223d] to-[#0b1f38] p-5 text-white ring-1 ring-[#c7a359]/30 sm:p-6">
+          <div className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] text-[#d5b672]">
+            <Landmark className="h-4 w-4" aria-hidden="true" />
+            <span>OFFICIAL BANK TRANSFER DETAILS</span>
+          </div>
 
-        <div>
-          <label className="block text-xs font-semibold tracking-wide text-[#313d4f]">
-            Select Amount (USD)
-          </label>
-          <div className="mt-2 grid grid-cols-4 gap-2">
-            {DONATION_AMOUNTS.map((preset) => {
-              const active = !customAmount.trim() && amount === preset;
-              return (
+          <dl className="mt-4 grid gap-4 sm:grid-cols-3">
+            <div>
+              <dt className="text-[11px] uppercase tracking-[0.12em] text-slate-400">
+                Account Name
+              </dt>
+              <dd className="mt-1 font-serif text-lg font-semibold text-white">
+                {ORGANIZATION_INFO.bankAccount.accountName}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[11px] uppercase tracking-[0.12em] text-slate-400">
+                Bank Name
+              </dt>
+              <dd className="mt-1 font-serif text-lg font-semibold text-white">
+                {ORGANIZATION_INFO.bankAccount.bankName}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[11px] uppercase tracking-[0.12em] text-slate-400">
+                Account Number
+              </dt>
+              <dd className="mt-1 flex items-center gap-2.5">
+                <span className="font-serif text-xl font-semibold tracking-wider text-[#d5b672] tabular-nums">
+                  {ORGANIZATION_INFO.bankAccount.accountNumber}
+                </span>
                 <button
-                  key={preset}
                   type="button"
-                  onClick={() => {
-                    setAmount(preset);
-                    setCustomAmount('');
-                  }}
-                  className={`min-h-10 rounded-md border text-sm font-semibold tabular-nums transition-colors ${
-                    active
-                      ? 'border-[#c9a55c] bg-[#0b1d35] text-white'
-                      : 'border-[#dcd5c9] bg-white text-[#182433] hover:border-[#c9a55c]'
-                  }`}
+                  onClick={handleCopy}
+                  className="inline-flex items-center gap-1 rounded-md border border-[#d5b672]/40 bg-[#193355] px-2.5 py-1 text-[11px] font-semibold text-white transition-colors hover:border-[#d5b672] hover:bg-[#20406a]"
                 >
-                  ${preset}
+                  <Copy className="h-3 w-3 text-[#d5b672]" aria-hidden="true" />
+                  <span>{copied ? 'Copied' : 'Copy'}</span>
                 </button>
-              );
-            })}
+              </dd>
+            </div>
+          </dl>
+
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-4 text-xs text-slate-200">
+            <a
+              href={ORGANIZATION_INFO.phoneHref}
+              className="inline-flex items-center gap-1.5 tabular-nums transition-colors hover:text-[#d5b672]"
+            >
+              <Phone className="h-3.5 w-3.5 text-[#d5b672]" aria-hidden="true" />
+              <span>Phone: {ORGANIZATION_INFO.phoneDisplay}</span>
+            </a>
+            <a
+              href={ORGANIZATION_INFO.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 tabular-nums transition-colors hover:text-[#d5b672]"
+            >
+              <MessageCircle className="h-3.5 w-3.5 text-[#d5b672]" aria-hidden="true" />
+              <span>WhatsApp: {ORGANIZATION_INFO.whatsappDisplay}</span>
+            </a>
           </div>
-          <label htmlFor="custom-amount" className="sr-only">
-            Custom amount in USD
-          </label>
-          <input
-            id="custom-amount"
-            type="number"
-            min={5}
-            step="any"
-            value={customAmount}
-            onChange={(e) => setCustomAmount(e.target.value)}
-            placeholder="Or enter a custom amount"
-            className="mt-2.5 min-h-10 w-full rounded-md border border-[#dcd5c9] px-3.5 py-2 text-sm text-[#182433] tabular-nums focus:border-[#c9a55c] focus:outline-none"
-          />
         </div>
 
         <div>
-          <label
-            htmlFor="donate-designation"
-            className="block text-xs font-semibold tracking-wide text-[#313d4f]"
-          >
-            Designation
-          </label>
-          <select
-            id="donate-designation"
-            value={designation}
-            onChange={(e) => setDesignation(e.target.value)}
-            className="mt-1.5 min-h-10 w-full rounded-md border border-[#dcd5c9] bg-white px-3.5 py-2 text-sm text-[#182433] focus:border-[#c9a55c] focus:outline-none"
-          >
-            {DONATION_DESIGNATIONS.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="grid gap-3.5 sm:grid-cols-2">
-          <div>
-            <label
-              htmlFor="donate-name"
-              className="block text-xs font-semibold tracking-wide text-[#313d4f]"
-            >
-              Full Name
-            </label>
-            <input
-              id="donate-name"
-              type="text"
-              value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
-              placeholder="Your name"
-              className="mt-1.5 min-h-10 w-full rounded-md border border-[#dcd5c9] px-3.5 py-2 text-sm text-[#182433] focus:border-[#c9a55c] focus:outline-none"
-            />
-          </div>
-          <div>
-            <label
-              htmlFor="donate-email"
-              className="block text-xs font-semibold tracking-wide text-[#313d4f]"
-            >
-              Email Address
-            </label>
-            <input
-              id="donate-email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.org"
-              className="mt-1.5 min-h-10 w-full rounded-md border border-[#dcd5c9] px-3.5 py-2 text-sm text-[#182433] focus:border-[#c9a55c] focus:outline-none"
-            />
-          </div>
-        </div>
-
-        {error && (
-          <p role="alert" className="text-xs font-medium text-red-700">
-            {error}
-          </p>
-        )}
-
-        <button
-          type="submit"
-          className="min-h-11 w-full rounded-md bg-[#c9a55c] px-6 py-2.5 text-sm font-semibold text-[#0b1d35] transition-colors hover:bg-[#b89347]"
-        >
-          Complete Pledge of{' '}
-          {Number.isFinite(selectedAmount) && selectedAmount > 0
-            ? formatCurrencyUSD(selectedAmount)
-            : '$0'}
-        </button>
-        <p className="text-center text-xs text-[#667080]">
-          Preview pledge flow — no payment information is collected here.
-        </p>
-      </form>
-    </ModalContainer>
-  );
-}
-
-function PartnerModal({ onClose }: { onClose: () => void }) {
-  const [name, setName] = useState('');
-  const [organization, setOrganization] = useState('');
-  const [email, setEmail] = useState('');
-  const [topic, setTopic] = useState('Church / Ministry Partnership');
-  const [message, setMessage] = useState('');
-  const [error, setError] = useState<string | null>(null);
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    const check = validateInquiry({ name, email, organization, topic, message });
-    if (!check.valid) {
-      setError(check.error ?? 'Please complete the required fields.');
-      return;
-    }
-    setError(null);
-    setSubmitted(true);
-  };
-
-  if (submitted) {
-    return (
-      <ModalContainer title="Partnership Inquiry Received" onClose={onClose}>
-        <div className="py-2 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#f6f3ee] text-[#b18b3f]">
-            <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
-          </div>
-          <h3 className="mt-4 font-serif text-xl font-semibold text-[#0b1d35]">
-            Thank you for reaching out
+          <h3 className="font-serif text-lg font-semibold text-[#0a1b30]">
+            Specify How You Would Like to Partner
           </h3>
-          <p className="mt-2 text-sm text-[#4c5767]">
-            Our partnerships team has noted your inquiry from{' '}
-            <strong>{organization || name}</strong> and will reply to {email}.
+          <p className="mt-1 text-xs leading-relaxed text-[#5c6573]">
+            Gifts and donations sustain the fulfillment of the Great Commission (Mark 16:15).
+            Record your details below and optionally send them straight to our WhatsApp line.
           </p>
-          <button
-            type="button"
-            onClick={onClose}
-            className="mt-6 min-h-10 rounded-md bg-[#0b1d35] px-6 py-2 text-sm font-semibold text-white hover:bg-[#16345c]"
-          >
-            Close
-          </button>
-        </div>
-      </ModalContainer>
-    );
-  }
-
-  return (
-    <ModalContainer
-      title="Become a Partner"
-      subtitle="Collaborate with Christ Heritage International across churches, grants, and outreach."
-      onClose={onClose}
-    >
-      <form onSubmit={handleSubmit} noValidate className="space-y-4">
-        <div className="grid gap-3.5 sm:grid-cols-2">
-          <div>
-            <label
-              htmlFor="partner-name"
-              className="block text-xs font-semibold text-[#313d4f]"
-            >
-              Your Name
-            </label>
-            <input
-              id="partner-name"
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="mt-1.5 min-h-10 w-full rounded-md border border-[#dcd5c9] px-3.5 py-2 text-sm focus:border-[#c9a55c] focus:outline-none"
-            />
-          </div>
-          <div>
-            <label
-              htmlFor="partner-org"
-              className="block text-xs font-semibold text-[#313d4f]"
-            >
-              Church / Organization (optional)
-            </label>
-            <input
-              id="partner-org"
-              type="text"
-              value={organization}
-              onChange={(e) => setOrganization(e.target.value)}
-              className="mt-1.5 min-h-10 w-full rounded-md border border-[#dcd5c9] px-3.5 py-2 text-sm focus:border-[#c9a55c] focus:outline-none"
-            />
+          <div className="mt-4">
+            <PartnershipForm source="financial" />
           </div>
         </div>
-        <div className="grid gap-3.5 sm:grid-cols-2">
-          <div>
-            <label
-              htmlFor="partner-email"
-              className="block text-xs font-semibold text-[#313d4f]"
-            >
-              Email Address
-            </label>
-            <input
-              id="partner-email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="mt-1.5 min-h-10 w-full rounded-md border border-[#dcd5c9] px-3.5 py-2 text-sm focus:border-[#c9a55c] focus:outline-none"
-            />
-          </div>
-          <div>
-            <label
-              htmlFor="partner-topic"
-              className="block text-xs font-semibold text-[#313d4f]"
-            >
-              Partnership Focus
-            </label>
-            <select
-              id="partner-topic"
-              value={topic}
-              onChange={(e) => setTopic(e.target.value)}
-              className="mt-1.5 min-h-10 w-full rounded-md border border-[#dcd5c9] bg-white px-3.5 py-2 text-sm focus:border-[#c9a55c] focus:outline-none"
-            >
-              <option>Church / Ministry Partnership</option>
-              <option>Philanthropic Grant / Foundation</option>
-              <option>Leadership Training Support</option>
-              <option>Community Relief Collaboration</option>
-            </select>
-          </div>
-        </div>
-        <div>
-          <label
-            htmlFor="partner-message"
-            className="block text-xs font-semibold text-[#313d4f]"
-          >
-            How would you like to partner?
-          </label>
-          <textarea
-            id="partner-message"
-            rows={4}
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            className="mt-1.5 w-full rounded-md border border-[#dcd5c9] px-3.5 py-2 text-sm focus:border-[#c9a55c] focus:outline-none"
-            placeholder="Share a brief overview of your goals or inquiry."
-          />
-        </div>
-        {error && (
-          <p role="alert" className="text-xs font-medium text-red-700">
-            {error}
-          </p>
-        )}
-        <button
-          type="submit"
-          className="min-h-11 w-full rounded-md bg-[#0b1d35] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#16345c]"
-        >
-          Submit Partnership Inquiry
-        </button>
-      </form>
+      </div>
     </ModalContainer>
   );
 }
 
 function ContactModal({ onClose }: { onClose: () => void }) {
   const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [topic, setTopic] = useState('General Inquiry');
+  const [phone, setPhone] = useState('');
+  const [topic, setTopic] = useState('Prayer Request');
   const [message, setMessage] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [submitted, setSubmitted] = useState(false);
+  const [lastSaved, setLastSaved] = useState<SavedContactRecord | null>(null);
+  const [history, setHistory] = useState<SavedContactRecord[]>(() => loadContactRecords());
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const check = validateInquiry({ name, email, topic, message });
+    const check = validateContactSubmission({ name, phone, topic, message });
     if (!check.valid) {
       setError(check.error ?? 'Please review your message.');
       return;
     }
+    const saved = saveContactRecord({
+      name: name.trim(),
+      phone: phone.trim(),
+      topic,
+      message: message.trim(),
+    });
     setError(null);
-    setSubmitted(true);
+    setLastSaved(saved);
+    setHistory(loadContactRecords());
+    setName('');
+    setPhone('');
+    setMessage('');
   };
 
   return (
     <ModalContainer
       title="Contact & Prayer Requests"
-      subtitle="We welcome your questions, fellowship inquiries, and prayer requests."
+      subtitle="Reach Christ Heritage International directly by phone, WhatsApp, or message."
       onClose={onClose}
     >
-      {submitted ? (
-        <div className="py-2 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#f6f3ee] text-[#b18b3f]">
-            <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
-          </div>
-          <h3 className="mt-4 font-serif text-xl font-semibold text-[#0b1d35]">
-            Message Received
-          </h3>
-          <p className="mt-2 text-sm text-[#4c5767]">
-            Thank you, {name}. Our team will respond promptly to {email}.
-          </p>
-          <button
-            type="button"
-            onClick={onClose}
-            className="mt-6 min-h-10 rounded-md bg-[#0b1d35] px-6 py-2 text-sm font-semibold text-white"
+      <div className="space-y-5">
+        <div className="grid gap-3 rounded-xl bg-[#faf8f4] p-4 text-xs text-[#4c5767] sm:grid-cols-3">
+          <a
+            href={ORGANIZATION_INFO.phoneHref}
+            className="flex items-center gap-2 transition-colors hover:text-[#0a1b30]"
           >
-            Done
-          </button>
+            <Phone className="h-4 w-4 shrink-0 text-[#a88339]" aria-hidden="true" />
+            <span className="tabular-nums font-medium">{ORGANIZATION_INFO.phoneDisplay}</span>
+          </a>
+          <a
+            href={ORGANIZATION_INFO.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 transition-colors hover:text-[#0a1b30]"
+          >
+            <MessageCircle className="h-4 w-4 shrink-0 text-[#a88339]" aria-hidden="true" />
+            <span className="tabular-nums font-medium">
+              WA: {ORGANIZATION_INFO.whatsappDisplay}
+            </span>
+          </a>
+          <div className="flex items-center gap-2">
+            <MapPin className="h-4 w-4 shrink-0 text-[#a88339]" aria-hidden="true" />
+            <span>{ORGANIZATION_INFO.spiritualFatherLocation}</span>
+          </div>
         </div>
-      ) : (
-        <div className="space-y-5">
-          <div className="grid gap-3 rounded-xl bg-[#faf8f4] p-4 text-xs text-[#4c5767] sm:grid-cols-3">
-            <div className="flex items-center gap-2">
-              <Mail className="h-4 w-4 shrink-0 text-[#b18b3f]" aria-hidden="true" />
-              <span>info@christheritage.org</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Phone className="h-4 w-4 shrink-0 text-[#b18b3f]" aria-hidden="true" />
-              <span className="tabular-nums">+1 (800) 555-0190</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 shrink-0 text-[#b18b3f]" aria-hidden="true" />
-              <span>104 Global Heritage Way</span>
+
+        {lastSaved && (
+          <div
+            role="status"
+            className="rounded-xl border border-[#c7a359]/50 bg-[#faf7f0] p-4 text-xs text-[#182433]"
+          >
+            <div className="flex items-start gap-2.5">
+              <CheckCircle2
+                className="mt-0.5 h-4 w-4 shrink-0 text-[#a88339]"
+                aria-hidden="true"
+              />
+              <div>
+                <p className="font-serif text-base font-semibold text-[#0a1b30]">
+                  Message Saved for {lastSaved.name}
+                </p>
+                <p className="mt-1 text-[#4a5565]">
+                  Send this message directly on WhatsApp so our leadership receives it immediately.
+                </p>
+                <a
+                  href={buildWhatsAppLink(
+                    `Christ Heritage International — ${lastSaved.topic}\nName: ${lastSaved.name}\nPhone: ${lastSaved.phone}\nMessage: ${lastSaved.message}`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2.5 inline-flex min-h-9 items-center gap-1.5 rounded-md bg-[#0a1b30] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#16345c]"
+                >
+                  <MessageCircle className="h-3.5 w-3.5 text-[#d5b672]" aria-hidden="true" />
+                  <span>Send via WhatsApp</span>
+                </a>
+              </div>
             </div>
           </div>
+        )}
 
-          <form onSubmit={handleSubmit} noValidate className="space-y-4">
-            <div className="grid gap-3.5 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="contact-name"
-                  className="block text-xs font-semibold text-[#313d4f]"
-                >
-                  Full Name
-                </label>
-                <input
-                  id="contact-name"
-                  type="text"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  className="mt-1.5 min-h-10 w-full rounded-md border border-[#dcd5c9] px-3.5 py-2 text-sm focus:border-[#c9a55c] focus:outline-none"
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="contact-email"
-                  className="block text-xs font-semibold text-[#313d4f]"
-                >
-                  Email Address
-                </label>
-                <input
-                  id="contact-email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="mt-1.5 min-h-10 w-full rounded-md border border-[#dcd5c9] px-3.5 py-2 text-sm focus:border-[#c9a55c] focus:outline-none"
-                />
-              </div>
-            </div>
-
+        <form onSubmit={handleSubmit} noValidate className="space-y-4">
+          <div className="grid gap-3.5 sm:grid-cols-2">
             <div>
               <label
-                htmlFor="contact-topic"
+                htmlFor="contact-name"
                 className="block text-xs font-semibold text-[#313d4f]"
               >
-                Subject
+                Full Name
               </label>
-              <select
-                id="contact-topic"
-                value={topic}
-                onChange={(e) => setTopic(e.target.value)}
-                className="mt-1.5 min-h-10 w-full rounded-md border border-[#dcd5c9] bg-white px-3.5 py-2 text-sm focus:border-[#c9a55c] focus:outline-none"
-              >
-                <option>General Inquiry</option>
-                <option>Prayer Request</option>
-                <option>Ministry & Fellowship</option>
-                <option>Media & Resources</option>
-              </select>
-            </div>
-
-            <div>
-              <label
-                htmlFor="contact-message"
-                className="block text-xs font-semibold text-[#313d4f]"
-              >
-                Message
-              </label>
-              <textarea
-                id="contact-message"
-                rows={4}
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                className="mt-1.5 w-full rounded-md border border-[#dcd5c9] px-3.5 py-2 text-sm focus:border-[#c9a55c] focus:outline-none"
+              <input
+                id="contact-name"
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="mt-1.5 min-h-10 w-full rounded-md border border-[#dcd5c9] px-3.5 py-2 text-sm focus:border-[#c9a55c] focus:outline-none"
               />
             </div>
+            <div>
+              <label
+                htmlFor="contact-phone"
+                className="block text-xs font-semibold text-[#313d4f]"
+              >
+                Phone Number
+              </label>
+              <input
+                id="contact-phone"
+                type="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="e.g. 08169220071"
+                className="mt-1.5 min-h-10 w-full rounded-md border border-[#dcd5c9] px-3.5 py-2 text-sm tabular-nums focus:border-[#c9a55c] focus:outline-none"
+              />
+            </div>
+          </div>
 
-            {error && (
-              <p role="alert" className="text-xs font-medium text-red-700">
-                {error}
-              </p>
-            )}
-
-            <button
-              type="submit"
-              className="min-h-11 w-full rounded-md bg-[#c9a55c] px-6 py-2.5 text-sm font-semibold text-[#0b1d35] transition-colors hover:bg-[#b89347]"
+          <div>
+            <label
+              htmlFor="contact-topic"
+              className="block text-xs font-semibold text-[#313d4f]"
             >
-              Send Message
-            </button>
-          </form>
-        </div>
-      )}
+              Subject
+            </label>
+            <select
+              id="contact-topic"
+              value={topic}
+              onChange={(e) => setTopic(e.target.value)}
+              className="mt-1.5 min-h-10 w-full rounded-md border border-[#dcd5c9] bg-white px-3.5 py-2 text-sm focus:border-[#c9a55c] focus:outline-none"
+            >
+              <option>Prayer Request</option>
+              <option>Ministry & Fellowship</option>
+              <option>Partnership Inquiry</option>
+              <option>Financial Contribution Confirmation</option>
+            </select>
+          </div>
+
+          <div>
+            <label
+              htmlFor="contact-message"
+              className="block text-xs font-semibold text-[#313d4f]"
+            >
+              Message
+            </label>
+            <textarea
+              id="contact-message"
+              rows={4}
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              className="mt-1.5 w-full rounded-md border border-[#dcd5c9] px-3.5 py-2 text-sm focus:border-[#c9a55c] focus:outline-none"
+            />
+          </div>
+
+          {error && (
+            <p role="alert" className="text-xs font-medium text-red-700">
+              {error}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            className="min-h-11 w-full rounded-md bg-gradient-to-b from-[#d1b069] to-[#c09b51] px-6 py-2.5 text-sm font-semibold text-[#0a1b30] transition-colors hover:from-[#dcc07f] hover:to-[#caa558]"
+          >
+            Save Message
+          </button>
+        </form>
+
+        {history.length > 0 && (
+          <div className="border-t border-[#e9e2d5] pt-4">
+            <p className="text-[11px] font-semibold tracking-[0.12em] text-[#a88339]">
+              RECENT SAVED MESSAGES ({history.length})
+            </p>
+            <ul className="mt-2 space-y-2 text-xs text-[#4c5767]">
+              {history.slice(0, 3).map((item) => (
+                <li
+                  key={item.id}
+                  className="rounded-lg border border-[#e9e2d5] bg-[#faf8f4] p-3"
+                >
+                  <p className="font-semibold text-[#0a1b30]">
+                    {item.name} · {item.topic}
+                  </p>
+                  <p className="mt-0.5 text-[#313d4f]">{item.message}</p>
+                  <p className="mt-1 text-[11px] text-[#6b7280]">
+                    {item.phone} · {formatRecordDate(item.submittedAt)}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
     </ModalContainer>
   );
 }
@@ -820,7 +673,7 @@ function SearchModal({
   return (
     <ModalContainer
       title="Search"
-      subtitle="Explore sections, ministries, funding pathways, and resources."
+      subtitle="Explore Christ Heritage International leadership, scriptures, partnership areas, and giving details."
       onClose={onClose}
     >
       <div className="relative">
@@ -837,7 +690,7 @@ function SearchModal({
           autoFocus
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search vision, grants, ministries, events..."
+          placeholder="Search Zenith Bank, John Wanda, James 1:27, partnership..."
           className="min-h-11 w-full rounded-md border border-[#dcd5c9] py-2 pr-4 pl-10 text-sm text-[#182433] focus:border-[#c9a55c] focus:outline-none"
         />
       </div>

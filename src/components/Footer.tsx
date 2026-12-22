@@ -1,6 +1,6 @@
 import { FormEvent, useState } from 'react';
-import { Mail, MapPin, Phone, CheckCircle2 } from 'lucide-react';
-import { ModalKey } from '../data/siteContent';
+import { CheckCircle2, Copy, Landmark, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { ModalKey, ORGANIZATION_INFO } from '../data/siteContent';
 import { SiteCopy } from '../utils/i18n';
 import { validateEmail } from '../utils/validation';
 import { BrandLogo } from './Icons';
@@ -24,6 +24,7 @@ function readSavedNewsletter(): string | null {
 export function Footer({ copy, onNavigateSection, onOpenModal }: FooterProps) {
   const [email, setEmail] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [copiedBank, setCopiedBank] = useState(false);
   const [subscribedEmail, setSubscribedEmail] = useState<string | null>(() =>
     readSavedNewsletter()
   );
@@ -46,14 +47,24 @@ export function Footer({ copy, onNavigateSection, onOpenModal }: FooterProps) {
     }
   };
 
+  const handleCopyAccount = async () => {
+    try {
+      await navigator.clipboard.writeText(ORGANIZATION_INFO.bankAccount.accountNumber);
+      setCopiedBank(true);
+      window.setTimeout(() => setCopiedBank(false), 2000);
+    } catch {
+      // Ignore clipboard failures.
+    }
+  };
+
   return (
     <footer
       id="contact"
       className="border-t border-[#c7a359]/60 bg-[#071424] text-slate-300"
     >
       <div className="mx-auto max-w-[1180px] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.2fr_0.7fr_1.1fr] lg:gap-12">
-          {/* Column 1: Brand & Contact */}
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.25fr_0.65fr_1.1fr] lg:gap-12">
+          {/* Column 1: Brand & Real Contact Details */}
           <div>
             <a
               href="#home"
@@ -72,26 +83,46 @@ export function Footer({ copy, onNavigateSection, onOpenModal }: FooterProps) {
 
             <ul className="mt-6 space-y-2.5 text-[13px] text-slate-300">
               <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-[#c9a55c]" aria-hidden="true" />
-                <a
-                  href="mailto:info@christheritage.org"
-                  className="transition-colors hover:text-[#d6b672]"
-                >
-                  info@christheritage.org
-                </a>
-              </li>
-              <li className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 shrink-0 text-[#c9a55c]" aria-hidden="true" />
                 <a
-                  href="tel:+18005550190"
+                  href={ORGANIZATION_INFO.phoneHref}
                   className="tabular-nums transition-colors hover:text-[#d6b672]"
                 >
-                  +1 (800) 555-0190
+                  {ORGANIZATION_INFO.phoneDisplay}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <MapPin className="h-4 w-4 shrink-0 text-[#c9a55c]" aria-hidden="true" />
-                <span>104 Global Heritage Way</span>
+                <MessageCircle className="h-4 w-4 shrink-0 text-[#c9a55c]" aria-hidden="true" />
+                <a
+                  href={ORGANIZATION_INFO.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tabular-nums transition-colors hover:text-[#d6b672]"
+                >
+                  WhatsApp: {ORGANIZATION_INFO.whatsappDisplay}
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Landmark className="h-4 w-4 shrink-0 text-[#c9a55c]" aria-hidden="true" />
+                <span className="tabular-nums">
+                  {ORGANIZATION_INFO.bankAccount.bankName}:{' '}
+                  {ORGANIZATION_INFO.bankAccount.accountNumber} ({ORGANIZATION_INFO.bankAccount.accountName})
+                </span>
+                <button
+                  type="button"
+                  onClick={handleCopyAccount}
+                  aria-label="Copy Zenith Bank account number"
+                  className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium text-[#d6b672] transition-colors hover:bg-[#112743]"
+                >
+                  <Copy className="h-3 w-3" aria-hidden="true" />
+                  <span>{copiedBank ? 'Copied' : 'Copy'}</span>
+                </button>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#c9a55c]" aria-hidden="true" />
+                <span>
+                  Spiritual Covering: {ORGANIZATION_INFO.spiritualFatherLocation}
+                </span>
               </li>
             </ul>
           </div>
@@ -114,17 +145,17 @@ export function Footer({ copy, onNavigateSection, onOpenModal }: FooterProps) {
             </button>
             <button
               type="button"
+              onClick={() => onNavigateSection('partnership')}
+              className="w-fit text-left text-[13.5px] text-slate-300 transition-colors hover:text-[#d6b672] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a55c]"
+            >
+              {copy.footer.links.ministries}
+            </button>
+            <button
+              type="button"
               onClick={() => onNavigateSection('funding')}
               className="w-fit text-left text-[13.5px] text-slate-300 transition-colors hover:text-[#d6b672] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a55c]"
             >
               {copy.footer.links.funding}
-            </button>
-            <button
-              type="button"
-              onClick={() => onOpenModal('ministries')}
-              className="w-fit text-left text-[13.5px] text-slate-300 transition-colors hover:text-[#d6b672] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a55c]"
-            >
-              {copy.footer.links.ministries}
             </button>
             <button
               type="button"
@@ -197,49 +228,24 @@ export function Footer({ copy, onNavigateSection, onOpenModal }: FooterProps) {
               </form>
             )}
 
-            {/* Social Links */}
-            <div className="mt-5 flex items-center gap-3">
+            {/* Direct Connection Actions */}
+            <div className="mt-5 flex flex-wrap items-center gap-3 text-xs text-slate-300">
+              <a
+                href={ORGANIZATION_INFO.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#243d61] px-3 py-1.5 transition-colors hover:border-[#c9a55c] hover:text-[#d6b672]"
+              >
+                <MessageCircle className="h-3.5 w-3.5 text-[#c9a55c]" aria-hidden="true" />
+                <span>WhatsApp</span>
+              </a>
               <button
                 type="button"
                 onClick={() => onOpenModal('contact')}
-                aria-label="Connect on Facebook"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-[#112743] hover:text-[#d6b672]"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#243d61] px-3 py-1.5 transition-colors hover:border-[#c9a55c] hover:text-[#d6b672]"
               >
-                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.6V3.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V10H7.5v3h2.8v8h3.2z" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                onClick={() => onOpenModal('contact')}
-                aria-label="Connect on X"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-[#112743] hover:text-[#d6b672]"
-              >
-                <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.6L6.2 22H3.1l7.3-8.4L.8 2h6.4l4.5 6 5.2-6zm-1.1 18.2h1.7L6.3 3.7H4.5l13.3 16.5z" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                onClick={() => onOpenModal('contact')}
-                aria-label="Connect on Instagram"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-[#112743] hover:text-[#d6b672]"
-              >
-                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                  <rect x="3" y="3" width="18" height="18" rx="5" />
-                  <circle cx="12" cy="12" r="4" />
-                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                onClick={() => onOpenModal('contact')}
-                aria-label="Watch on YouTube"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-[#112743] hover:text-[#d6b672]"
-              >
-                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8A26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z" />
-                </svg>
+                <Phone className="h-3.5 w-3.5 text-[#c9a55c]" aria-hidden="true" />
+                <span>Contact & Prayer</span>
               </button>
             </div>
 

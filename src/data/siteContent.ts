@@ -1,24 +1,22 @@
-export interface MinistryItem {
+export interface WhatWeDoItem {
   id: string;
   title: string;
-  focus: string;
-  schedule: string;
+  scripture: string;
   description: string;
 }
 
-export interface EventItem {
+export interface OutreachItem {
   id: string;
-  date: string;
   title: string;
-  location: string;
+  focus: string;
   summary: string;
 }
 
-export interface ResourceItem {
+export interface ScriptureAnchor {
   id: string;
-  category: string;
-  title: string;
-  summary: string;
+  reference: string;
+  theme: string;
+  text: string;
 }
 
 export interface SearchEntry {
@@ -42,181 +40,280 @@ export type ModalKey =
 
 export const LOGO_ASSET_PATH = '/assets/aistudio/grok_1797948166317_65e0f5ad.jpg';
 
-export const MINISTRIES: MinistryItem[] = [
-  {
-    id: 'worship',
-    title: 'Worship & Global Fellowship',
-    focus: 'Weekly gatherings & prayer networks',
-    schedule: 'Sundays · 10:00 AM',
-    description:
-      'Reverent worship services, scripture reading, and regional prayer circles strengthening unity across congregations.',
+export const ORGANIZATION_INFO = {
+  name: 'Christ Heritage International',
+  acronym: 'CHI',
+  identity: 'Pentecostal-based faith body of Christ',
+  visioner: "Pastor Sa'amo Shagbaor James",
+  spiritualFather: 'Pastor John Wanda',
+  spiritualFatherMinistry: 'School of the Spirit Prayer and Prophetic Ministry',
+  spiritualFatherLocation: 'Wukari, Taraba State, Nigeria',
+  phoneDisplay: '08169220071',
+  phoneHref: 'tel:+2348169220071',
+  whatsappDisplay: '08125992862',
+  whatsappNumberE164: '2348125992862',
+  whatsappHref: 'https://wa.me/2348125992862',
+  bankAccount: {
+    accountName: "SA'AMO JAMES",
+    bankName: 'Zenith Bank',
+    accountNumber: '4212103773',
   },
-  {
-    id: 'leadership',
-    title: 'Pastoral & Leadership Institute',
-    focus: 'Equipping mentors & church leaders',
-    schedule: 'Quarterly cohorts',
-    description:
-      'Practical biblical training, theological study, and mentorship programs designed to support emerging and veteran leaders.',
-  },
-  {
-    id: 'family',
-    title: 'Family & Youth Discipleship',
-    focus: 'Generational heritage & care',
-    schedule: 'Fridays · 6:30 PM',
-    description:
-      'Structured mentorship, Bible study cohorts, and family counseling resources helping households remain rooted in faith.',
-  },
-  {
-    id: 'outreach',
-    title: 'Compassionate Relief & Missions',
-    focus: 'Community aid & education',
-    schedule: 'Year-round initiatives',
-    description:
-      'Local food security drives, educational scholarships, clean-water grants, and mission partnerships across underserved regions.',
-  },
-];
+} as const;
 
-export const UPCOMING_EVENTS: EventItem[] = [
-  {
-    id: 'convocation',
-    date: 'February 14–16, 2027',
-    title: 'Annual Global Heritage Convocation',
-    location: 'Main Sanctuary & Livestream',
-    summary:
-      'Three days of worship, doctrinal forums, leadership workshops, and fellowship with partner congregations.',
-  },
-  {
-    id: 'stewardship-forum',
-    date: 'April 8, 2027',
-    title: 'Partners & Stewardship Briefing',
-    location: 'Online Briefing Room',
-    summary:
-      'Annual financial transparency review, field reports from outreach teams, and upcoming grant priorities.',
-  },
-  {
-    id: 'youth-retreat',
-    date: 'July 22–25, 2027',
-    title: 'Next-Generation Discipleship Retreat',
-    location: 'Heritage Retreat Center',
-    summary:
-      'Focused scripture study, mentoring dialogues, and community service projects for young adults and students.',
-  },
-];
-
-export const RESOURCES: ResourceItem[] = [
-  {
-    id: 'statement-of-faith',
-    category: 'Doctrine',
-    title: 'Statement of Faith & Heritage Foundations',
-    summary: 'Core biblical convictions guiding our congregations, teaching, and leadership.',
-  },
-  {
-    id: 'annual-report',
-    category: 'Stewardship',
-    title: '2026 Stewardship & Impact Report',
-    summary: 'Summary of donations, partner initiatives, grant disbursements, and field outcomes.',
-  },
-  {
-    id: 'discipleship-guide',
-    category: 'Study',
-    title: 'Foundations of Discipleship Handbook',
-    summary: 'A 12-week reading and discussion guide for small groups, families, and new believers.',
-  },
-];
-
-export const DONATION_DESIGNATIONS = [
-  'General Global Mission',
-  'Pastoral & Leadership Training',
-  'Compassionate Relief & Outreach',
-  'Heritage Preservation & Education',
+export const PARTNER_GROUPS = [
+  'Individuals',
+  'Individual Christians',
+  'Christian Student Fellowship in every institution of learning',
+  'Prayer Groups',
+  'Business Men and Women',
+  'Professionals',
+  'Other Body of Christ',
 ] as const;
 
-export const DONATION_AMOUNTS = [25, 50, 100, 250] as const;
+export const PARTNERSHIP_AREAS = [
+  'In Prayers',
+  'Human Resource Recruitment',
+  'Training',
+  'Financial and Material Support',
+  'Outreaches (Orphanage homes, Rural Areas, less privileged, schools, fellowships, and other body of Christ)',
+] as const;
+
+export const WHAT_WE_DO_ITEMS: WhatWeDoItem[] = [
+  {
+    id: 'equip',
+    title: "Equipping God's People",
+    scripture: '1 Corinthians 2:12 · Ephesians 4:7–8',
+    description:
+      "Using the spiritual gift and truth given to us by God to equip His people to do His work and build up the church, the body of Christ.",
+  },
+  {
+    id: 'unity-maturity',
+    title: 'Unity & Maturity in Christ',
+    scripture: 'Ephesians 4:13',
+    description:
+      'Guiding believers into the unity of the faith and knowledge of the Son of God, unto a perfect man, unto the measure of the stature of the fulness of Christ.',
+  },
+  {
+    id: 'growth-favour',
+    title: 'Growth in Wisdom & Favour',
+    scripture: 'Luke 2:52',
+    description:
+      'Nurturing believers to increase and grow just as Jesus Christ grew—in wisdom, stature, and favour in the sight of God and man.',
+  },
+  {
+    id: 'christlike-care',
+    title: 'Living as Christlike',
+    scripture: 'James 1:27',
+    description:
+      'Practicing pure and genuine religion by caring for orphans and widows in their distress and refusing to let the world corrupt us.',
+  },
+];
+
+export const OUTREACH_FOCUS_AREAS: OutreachItem[] = [
+  {
+    id: 'orphanages',
+    title: 'Orphanage Homes & Widows',
+    focus: 'James 1:27',
+    summary:
+      'Compassionate care, material support, and fellowship extended to orphans and widows in their distress.',
+  },
+  {
+    id: 'rural',
+    title: 'Rural Areas & Less Privileged',
+    focus: 'Mark 16:15',
+    summary:
+      'Taking the gospel, practical assistance, and sustained prayer outreach to rural communities and underserved families.',
+  },
+  {
+    id: 'schools',
+    title: 'Schools & Student Fellowships',
+    focus: '1 Corinthians 2:12',
+    summary:
+      'Partnering with Christian Student Fellowships across every institution of learning for mentorship, truth, and discipleship.',
+  },
+  {
+    id: 'body-of-christ',
+    title: 'Prayer Groups & Other Body of Christ',
+    focus: 'Ephesians 4:7–8 · Ephesians 4:13',
+    summary:
+      'Collaborating with prayer groups, churches, and fellow ministries to strengthen the entire body of Christ.',
+  },
+];
+
+export const SCRIPTURE_ANCHORS: ScriptureAnchor[] = [
+  {
+    id: 'luke-2-52',
+    reference: 'Luke 2:52',
+    theme: 'Foundational Growth & Ministry Anchor',
+    text: 'Increasing and growing just like Jesus Christ grew—in wisdom and stature, and in favour in the sight of God and man.',
+  },
+  {
+    id: '1-cor-2-12',
+    reference: '1 Corinthians 2:12',
+    theme: 'Spiritual Gift & Inheritance',
+    text: 'Showing and reflecting Jesus Christ with the help of the spiritual gift and truth received as part of our inheritance in Christ.',
+  },
+  {
+    id: 'eph-4-7-8',
+    reference: 'Ephesians 4:7–8',
+    theme: 'Measure of the Gift of Christ',
+    text: 'Living as Jesus Christ with the help of the grace God has given to us, according to the measure of the gift of Christ.',
+  },
+  {
+    id: 'heb-10-7',
+    reference: 'Hebrews 10:7',
+    theme: 'Calling, Name, Vision, Aim & Mission',
+    text: "The scripture concerning the Visioner's life and godliness from which he received the ministry's name, vision, aim, and mission.",
+  },
+  {
+    id: 'eph-4-13',
+    reference: 'Ephesians 4:13',
+    theme: 'Measure of the Fulness of Christ',
+    text: '“Till we all come in the unity of the faith, and of the knowledge of the Son of God, unto a perfect man, unto the measure of the stature of the fulness of Christ.”',
+  },
+  {
+    id: 'james-1-27',
+    reference: 'James 1:27',
+    theme: 'Living as Christlike',
+    text: '“Pure and genuine religion in the sight of God the Father means caring for orphans and widows in their distress and refusing to let the world corrupt us.”',
+  },
+  {
+    id: 'mark-16-15',
+    reference: 'Mark 16:15',
+    theme: 'The Great Commission',
+    text: 'Gifts and donations from partners, family, friends, individuals, and churches sharing a burden for the fulfillment of the Great Commission.',
+  },
+  {
+    id: 'rev-3-8',
+    reference: 'Revelation 3:8',
+    theme: 'Financial Partnership Promise',
+    text: '“Your partnership not only financially is an eternal investment with eternal and physical rewards.”',
+  },
+];
 
 export const SEARCH_ENTRIES: SearchEntry[] = [
   {
     id: 's-heritage',
     title: 'Our Heritage & Purpose',
     category: 'About Us',
-    snippet: 'A legacy of faith, discipleship, theological foundations, and global service.',
+    snippet:
+      "Founded by God through Pastor Sa'amo Shagbaor James in Luke 2:52 and Hebrews 10:7, Pentecostal-based faith body of Christ.",
+    action: { type: 'section', target: 'about' },
+  },
+  {
+    id: 's-visioner',
+    title: "Pastor Sa'amo Shagbaor James — Visioner",
+    category: 'Leadership',
+    snippet:
+      "God's servant through whom Christ Heritage International (CHI) was founded, walking in Luke 2:52, 1 Corinthians 2:12, Ephesians 4:7–8, and Hebrews 10:7.",
+    action: { type: 'section', target: 'about' },
+  },
+  {
+    id: 's-spiritual-father',
+    title: 'Pastor John Wanda — Spiritual Father',
+    category: 'Spiritual Covering',
+    snippet:
+      'School of the Spirit Prayer and Prophetic Ministry, Wukari, Taraba State, Nigeria.',
     action: { type: 'section', target: 'about' },
   },
   {
     id: 's-vision',
     title: 'Our Vision',
     category: 'Vision & Mission',
-    snippet: 'A worldwide community anchored in faith experiencing spiritual growth and unity.',
+    snippet:
+      'Showing and reflecting Jesus Christ with the spiritual gift of 1 Corinthians 2:12 and grace of Ephesians 4:7–8.',
     action: { type: 'section', target: 'vision-mission' },
   },
   {
     id: 's-mission',
     title: 'Our Mission',
     category: 'Vision & Mission',
-    snippet: 'Preserve spiritual heritage, equip global leaders, and extend compassionate outreach.',
+    snippet:
+      'Increase and grow in wisdom, stature, and favour (Luke 2:52) unto the measure of the stature of the fulness of Christ (Ephesians 4:13).',
     action: { type: 'section', target: 'vision-mission' },
   },
   {
-    id: 's-donations',
-    title: 'Donations',
-    category: 'How We Get Funded',
-    snippet: 'Individual and recurring contributions fueling worship and outreach worldwide.',
-    action: { type: 'section', target: 'funding' },
+    id: 's-james-1-27',
+    title: 'Living as Christlike — James 1:27',
+    category: 'Scripture Foundation',
+    snippet:
+      'Pure and genuine religion in the sight of God the Father means caring for orphans and widows in their distress and refusing to let the world corrupt us.',
+    action: { type: 'section', target: 'vision-mission' },
   },
   {
-    id: 's-partnerships',
-    title: 'Partnerships',
-    category: 'How We Get Funded',
-    snippet: 'Strategic collaboration with churches, ministries, and community organizations.',
-    action: { type: 'section', target: 'funding' },
-  },
-  {
-    id: 's-grants',
-    title: 'Grants',
-    category: 'How We Get Funded',
-    snippet: 'Charitable trusts and foundations funding education and humanitarian relief.',
-    action: { type: 'section', target: 'funding' },
-  },
-  {
-    id: 's-ministries',
-    title: 'Ministries Directory',
-    category: 'Ministries',
-    snippet: 'Worship, Pastoral Institute, Family & Youth Discipleship, Relief & Missions.',
+    id: 's-what-we-do',
+    title: 'What We Do',
+    category: 'Ministry Focus',
+    snippet:
+      "Using the spiritual gift and truth (1 Corinthians 2:12, Ephesians 4:7–8) to equip God's people and build up the church, the body of Christ.",
     action: { type: 'modal', modal: 'ministries' },
   },
   {
-    id: 's-events',
-    title: 'Upcoming Events & Convocations',
-    category: 'Events',
-    snippet: 'Annual Global Heritage Convocation, Stewardship Briefing, and Youth Retreat.',
-    action: { type: 'modal', modal: 'events' },
+    id: 's-who-partner',
+    title: 'Who We Partner With',
+    category: 'Partnership',
+    snippet:
+      'Individuals, Individual Christians, Christian Student Fellowship, Prayer Groups, Business Men and Women, Professionals, Other Body of Christ.',
+    action: { type: 'section', target: 'partnership' },
   },
   {
-    id: 's-resources',
-    title: 'Resources & Stewardship Reports',
-    category: 'Resources',
-    snippet: 'Statement of Faith, Annual Report, and Discipleship Study Handbook.',
-    action: { type: 'modal', modal: 'resources' },
+    id: 's-areas-partner',
+    title: 'Areas of Partnership',
+    category: 'Partnership',
+    snippet:
+      'In Prayers, Human Resource Recruitment, Training, Financial and Material Support, Outreaches (Orphanage homes, Rural Areas, less privileged, schools, fellowships).',
+    action: { type: 'section', target: 'partnership' },
   },
   {
-    id: 's-donate-modal',
-    title: 'Donate Now',
-    category: 'Giving',
-    snippet: 'Make a one-time or monthly contribution to support the mission.',
+    id: 's-bank',
+    title: 'Financial Contributions — Zenith Bank 4212103773',
+    category: 'How We Are Funded',
+    snippet:
+      "Account Name: SA'AMO JAMES · Bank: Zenith Bank · Account Number: 4212103773 · Revelation 3:8 · Mark 16:15.",
     action: { type: 'modal', modal: 'donate' },
   },
   {
+    id: 's-funding',
+    title: 'How We Are Funded',
+    category: 'How We Are Funded',
+    snippet:
+      'Pentecostal-based faith body of Christ sustained by God through Luke 2:52 and gifts of partners, family, and friends (Mark 16:15).',
+    action: { type: 'section', target: 'funding' },
+  },
+  {
+    id: 's-outreaches',
+    title: 'Outreaches & Impact Areas',
+    category: 'Outreaches',
+    snippet:
+      'Orphanage homes, widows, rural areas, less privileged, schools, student fellowships, and other body of Christ.',
+    action: { type: 'modal', modal: 'events' },
+  },
+  {
+    id: 's-scriptures',
+    title: 'All Guiding Scriptures',
+    category: 'Scriptures',
+    snippet:
+      'Luke 2:52, 1 Corinthians 2:12, Ephesians 4:7–8, Hebrews 10:7, Ephesians 4:13, James 1:27, Mark 16:15, Revelation 3:8.',
+    action: { type: 'modal', modal: 'resources' },
+  },
+  {
     id: 's-partner-modal',
-    title: 'Become a Partner',
-    category: 'Partnerships',
-    snippet: 'Submit a ministry, church, or institutional partnership inquiry.',
+    title: 'Specify How to Partner',
+    category: 'Partnership',
+    snippet:
+      'Submit your Name, Address, Phone Number, partnership area, and how you would like to partner.',
     action: { type: 'modal', modal: 'partner' },
   },
   {
     id: 's-contact',
-    title: 'Contact & Prayer Requests',
+    title: 'Contact & WhatsApp — 08169220071 / 08125992862',
     category: 'Contact',
-    snippet: 'Reach our office at info@christheritage.org or +1 (800) 555-0190.',
+    snippet:
+      'Phone: 08169220071 · WhatsApp: 08125992862 · Reach Christ Heritage International directly.',
     action: { type: 'modal', modal: 'contact' },
   },
 ];
+
+export function buildWhatsAppLink(message: string): string {
+  return `https://wa.me/${ORGANIZATION_INFO.whatsappNumberE164}?text=${encodeURIComponent(message)}`;
+}

@@ -60,8 +60,8 @@ export function Header({
     { id: 'home', label: copy.nav.home, kind: 'section' },
     { id: 'about', label: copy.nav.about, kind: 'section' },
     { id: 'vision-mission', label: copy.nav.visionMission, kind: 'section' },
+    { id: 'partnership', label: copy.nav.ministries, kind: 'section' },
     { id: 'funding', label: copy.nav.funding, kind: 'section' },
-    { id: 'ministries', label: copy.nav.ministries, kind: 'modal', modal: 'ministries' },
     { id: 'contact', label: copy.nav.contact, kind: 'modal', modal: 'contact' },
   ];
 

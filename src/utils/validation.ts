@@ -24,6 +24,18 @@ export function validateEmail(raw: string): ValidationResult {
   return { valid: true };
 }
 
+export function validatePhone(raw: string): ValidationResult {
+  const phone = raw.trim();
+  if (!phone) {
+    return { valid: false, error: 'Please enter your phone number.' };
+  }
+  const digits = phone.replace(/\D/g, '');
+  if (digits.length < 7 || digits.length > 15) {
+    return { valid: false, error: 'Please enter a valid phone number.' };
+  }
+  return { valid: true };
+}
+
 export function validateImageFile(file: { type: string; size: number }): ValidationResult {
   if (!ACCEPTED_IMAGE_TYPES.includes(file.type as (typeof ACCEPTED_IMAGE_TYPES)[number])) {
     return {
@@ -43,65 +55,75 @@ export function validateImageFile(file: { type: string; size: number }): Validat
   return { valid: true };
 }
 
-export interface DonationInput {
-  amount: number;
-  frequency: 'once' | 'monthly';
-  designation: string;
-  fullName: string;
-  email: string;
+export interface PartnershipSubmissionInput {
+  name: string;
+  address: string;
+  phone: string;
+  partnerType: string;
+  areas: string[];
+  howToPartner: string;
 }
 
-export function validateDonation(input: DonationInput): ValidationResult {
-  if (!Number.isFinite(input.amount) || input.amount < 5) {
-    return { valid: false, error: 'Minimum gift amount is $5.' };
-  }
-  if (input.amount > 1_000_000) {
-    return { valid: false, error: 'Please contact our office directly for gifts over $1,000,000.' };
-  }
-  if (input.fullName.trim().length < 2) {
+export function validatePartnershipSubmission(
+  input: PartnershipSubmissionInput
+): ValidationResult {
+  if (input.name.trim().length < 2) {
     return { valid: false, error: 'Please enter your full name.' };
   }
-  const emailCheck = validateEmail(input.email);
-  if (!emailCheck.valid) {
-    return emailCheck;
+  if (input.address.trim().length < 4) {
+    return { valid: false, error: 'Please enter your address.' };
   }
-  if (!input.designation.trim()) {
-    return { valid: false, error: 'Please select a ministry designation.' };
+  const phoneCheck = validatePhone(input.phone);
+  if (!phoneCheck.valid) {
+    return phoneCheck;
+  }
+  if (!input.partnerType.trim()) {
+    return { valid: false, error: 'Please select who you are partnering as.' };
+  }
+  if (input.areas.length === 0) {
+    return { valid: false, error: 'Please select at least one area of partnership.' };
+  }
+  if (input.howToPartner.trim().length < 8) {
+    return {
+      valid: false,
+      error: 'Please share how you would like to partner (at least 8 characters).',
+    };
   }
   return { valid: true };
 }
 
-export interface InquiryInput {
+export interface ContactSubmissionInput {
   name: string;
-  email: string;
-  organization?: string;
+  phone: string;
   topic: string;
   message: string;
 }
 
-export function validateInquiry(input: InquiryInput): ValidationResult {
+export function validateContactSubmission(input: ContactSubmissionInput): ValidationResult {
   if (input.name.trim().length < 2) {
     return { valid: false, error: 'Please enter your name.' };
   }
-  const emailCheck = validateEmail(input.email);
-  if (!emailCheck.valid) {
-    return emailCheck;
+  const phoneCheck = validatePhone(input.phone);
+  if (!phoneCheck.valid) {
+    return phoneCheck;
   }
-  if (input.message.trim().length < 10) {
-    return { valid: false, error: 'Please share a brief message (at least 10 characters).' };
+  if (input.message.trim().length < 8) {
+    return { valid: false, error: 'Please enter a brief message (at least 8 characters).' };
   }
   return { valid: true };
 }
 
-export function formatCurrencyUSD(amount: number): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: amount % 1 === 0 ? 0 : 2,
-    maximumFractionDigits: 2,
-  }).format(amount);
-}
-
 export function normalizeSearchQuery(query: string): string {
   return query.trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+export function formatRecordDate(iso: string): string {
+  try {
+    return new Intl.DateTimeFormat('en-NG', {
+      dateStyle: 'medium',
+      timeStyle: 'short',
+    }).format(new Date(iso));
+  } catch {
+    return iso;
+  }
 }

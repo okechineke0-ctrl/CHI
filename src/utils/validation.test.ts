@@ -1,19 +1,27 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  formatCurrencyUSD,
   normalizeSearchQuery,
-  validateDonation,
+  validateContactSubmission,
   validateEmail,
   validateImageFile,
-  validateInquiry,
+  validatePartnershipSubmission,
+  validatePhone,
 } from './validation';
 
 test('validateEmail accepts valid emails and rejects empty or malformed input', () => {
-  assert.equal(validateEmail('member@christheritage.org').valid, true);
+  assert.equal(validateEmail('partner@christheritage.org').valid, true);
   assert.equal(validateEmail('   ').valid, false);
   assert.equal(validateEmail('invalid-email').valid, false);
   assert.equal(validateEmail('user@domain').valid, false);
+});
+
+test('validatePhone accepts Nigerian and international numbers and rejects invalid input', () => {
+  assert.equal(validatePhone('08169220071').valid, true);
+  assert.equal(validatePhone('08125992862').valid, true);
+  assert.equal(validatePhone('+234 812 599 2862').valid, true);
+  assert.equal(validatePhone('123').valid, false);
+  assert.equal(validatePhone('').valid, false);
 });
 
 test('validateImageFile enforces supported MIME types and size limits', () => {
@@ -25,62 +33,65 @@ test('validateImageFile enforces supported MIME types and size limits', () => {
   assert.equal(validateImageFile({ type: 'image/png', size: 15 * 1024 * 1024 }).valid, false);
 });
 
-test('validateDonation checks minimum amount, name, email, and designation', () => {
+test('validatePartnershipSubmission enforces Name, Address, Phone, Area, and How to Partner', () => {
   assert.equal(
-    validateDonation({
-      amount: 50,
-      frequency: 'monthly',
-      designation: 'General Global Mission',
-      fullName: 'Samuel Okafor',
-      email: 'samuel@example.org',
+    validatePartnershipSubmission({
+      name: 'David Okoro',
+      address: '12 Faith Avenue, Wukari, Taraba State',
+      phone: '08169220071',
+      partnerType: 'Individual Christians',
+      areas: ['In Prayers', 'Financial and Material Support'],
+      howToPartner: 'I would like to join the weekly prayer group and give monthly.',
     }).valid,
     true
   );
+
   assert.equal(
-    validateDonation({
-      amount: 2,
-      frequency: 'once',
-      designation: 'General Global Mission',
-      fullName: 'Samuel Okafor',
-      email: 'samuel@example.org',
+    validatePartnershipSubmission({
+      name: 'David Okoro',
+      address: '',
+      phone: '08169220071',
+      partnerType: 'Individuals',
+      areas: ['In Prayers'],
+      howToPartner: 'I would like to partner in prayers.',
     }).valid,
     false
   );
+
   assert.equal(
-    validateDonation({
-      amount: 100,
-      frequency: 'once',
-      designation: '',
-      fullName: 'Samuel Okafor',
-      email: 'samuel@example.org',
+    validatePartnershipSubmission({
+      name: 'David Okoro',
+      address: 'Wukari',
+      phone: '08169220071',
+      partnerType: 'Individuals',
+      areas: [],
+      howToPartner: 'I would like to partner in training.',
     }).valid,
     false
   );
 });
 
-test('validateInquiry requires valid name, email, and substantive message', () => {
+test('validateContactSubmission enforces name, phone, and message', () => {
   assert.equal(
-    validateInquiry({
-      name: 'Grace Mensah',
-      email: 'grace@example.org',
-      topic: 'Partnership',
-      message: 'We would love to partner on upcoming leadership workshops.',
+    validateContactSubmission({
+      name: 'Grace Danjuma',
+      phone: '08125992862',
+      topic: 'Prayer Request',
+      message: 'Please pray for our student fellowship outreach this month.',
     }).valid,
     true
   );
   assert.equal(
-    validateInquiry({
-      name: 'Grace Mensah',
-      email: 'grace@example.org',
-      topic: 'Partnership',
+    validateContactSubmission({
+      name: 'Grace Danjuma',
+      phone: '08125992862',
+      topic: 'Prayer Request',
       message: 'Hi',
     }).valid,
     false
   );
 });
 
-test('formatCurrencyUSD and normalizeSearchQuery format consistently', () => {
-  assert.equal(formatCurrencyUSD(100), '$100');
-  assert.equal(formatCurrencyUSD(25.5), '$25.50');
-  assert.equal(normalizeSearchQuery('  Vision   Mission  '), 'vision mission');
+test('normalizeSearchQuery normalizes whitespace and casing', () => {
+  assert.equal(normalizeSearchQuery('  Zenith   Bank  '), 'zenith bank');
 });
