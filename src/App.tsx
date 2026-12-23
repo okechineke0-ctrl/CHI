@@ -14,6 +14,7 @@ import { SiteModals } from './components/Modals';
 import { PartnershipForm } from './components/PartnershipForm';
 import { PhotoUploadSlot } from './components/PhotoUploadSlot';
 import {
+  DEMO_MEDIA_ASSETS,
   ModalKey,
   ORGANIZATION_INFO,
   PARTNER_GROUPS,
@@ -102,7 +103,7 @@ export default function App() {
         {/* Hero Section */}
         <section
           id="home"
-          className="relative overflow-hidden bg-gradient-to-br from-[#08172a] via-[#0b1f38] to-[#0a1b30] py-14 text-white sm:py-16 lg:py-20"
+          className="relative overflow-hidden bg-gradient-to-br from-[#08172a] via-[#0b1f38] to-[#0a1b30] pt-6 pb-9 text-white sm:py-14 lg:py-20"
         >
           <div
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_24%_38%,rgba(30,66,116,0.5),transparent_56%)]"
@@ -111,23 +112,23 @@ export default function App() {
           <HeroCrossWatermark className="pointer-events-none absolute -right-24 top-1/2 hidden h-[460px] w-[460px] -translate-y-1/2 lg:block xl:-right-8 xl:h-[520px] xl:w-[520px]" />
 
           <div className="relative z-10 mx-auto max-w-[1180px] px-4 sm:px-6 lg:px-8">
-            <div className="grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
+            <div className="grid items-center gap-7 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
               <div className="max-w-xl">
-                <p className="text-[11px] font-medium tracking-[0.22em] text-[#d5b672]">
+                <p className="text-[10.5px] font-medium tracking-[0.2em] text-[#d5b672] sm:text-[11px] sm:tracking-[0.22em]">
                   {copy.hero.eyebrow}
                 </p>
 
-                <h1 className="mt-4 font-serif text-[clamp(2.25rem,4.2vw,3.45rem)] leading-[1.07] font-semibold tracking-[-0.015em] text-white [text-wrap:balance]">
+                <h1 className="mt-2.5 font-serif text-[clamp(2.1rem,4.2vw,3.45rem)] leading-[1.06] font-semibold tracking-[-0.015em] text-white [text-wrap:balance] sm:mt-4">
                   <span className="block">{copy.hero.titleLine1}</span>
                   <span className="block text-[#d5b672]">{copy.hero.titleAccent}</span>
                   <span className="block">{copy.hero.titleLine3}</span>
                 </h1>
 
-                <p className="mt-5 max-w-[46ch] text-[15px] leading-[1.68] text-slate-200/85 sm:text-[16px]">
+                <p className="mt-3.5 max-w-[46ch] text-[14.5px] leading-[1.62] text-slate-200/85 sm:mt-5 sm:text-[16px] sm:leading-[1.68]">
                   {copy.hero.subtitle}
                 </p>
 
-                <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
+                <div className="mt-5 flex flex-col items-stretch gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
                   <button
                     type="button"
                     onClick={() => setActiveModal('donate')}
@@ -151,11 +152,8 @@ export default function App() {
                 <PhotoUploadSlot
                   slotId="hero-congregation"
                   label={copy.hero.photoLabel}
-                  hint={copy.hero.photoHint}
-                  uploadButtonText={copy.photoSlot.uploadButton}
+                  defaultPhotoUrl={DEMO_MEDIA_ASSETS.heroCongregation}
                   replaceButtonText={copy.photoSlot.replaceButton}
-                  removeButtonText={copy.photoSlot.removeButton}
-                  formatsHint={copy.photoSlot.formatsHint}
                   variant="hero"
                 />
               </div>
@@ -164,27 +162,27 @@ export default function App() {
         </section>
 
         {/* Our Heritage & Purpose Section */}
-        <section id="about" className="scroll-mt-[72px] bg-white py-16 sm:py-20 lg:py-24">
+        <section id="about" className="scroll-mt-[72px] bg-white py-11 sm:py-16 lg:py-24">
           <div className="mx-auto max-w-[1180px] px-4 sm:px-6 lg:px-8">
-            <div className="grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-14">
+            <div className="grid items-center gap-8 lg:grid-cols-[1fr_1fr] lg:gap-14">
               <div>
                 <div className="h-[2px] w-8 bg-[#c7a359]" aria-hidden="true" />
 
-                <h2 className="mt-4 font-serif text-[clamp(1.85rem,2.9vw,2.4rem)] leading-[1.15] font-semibold tracking-[-0.015em] text-[#0a1b30] [text-wrap:balance]">
+                <h2 className="mt-3.5 font-serif text-[clamp(1.8rem,2.9vw,2.4rem)] leading-[1.15] font-semibold tracking-[-0.015em] text-[#0a1b30] [text-wrap:balance]">
                   {copy.heritage.heading}
                 </h2>
 
-                <p className="mt-2 text-[14.5px] font-medium text-[#4a5565]">
+                <p className="mt-1.5 text-[14.5px] font-medium text-[#4a5565]">
                   {copy.heritage.subheading}
                 </p>
 
-                <div className="mt-6 space-y-4 text-[14.5px] leading-[1.74] text-[#4a5565]">
+                <div className="mt-5 space-y-3.5 text-[14.5px] leading-[1.72] text-[#4a5565]">
                   <p>{copy.heritage.paragraph1}</p>
                   <p>{copy.heritage.paragraph2}</p>
                   <p>{copy.heritage.paragraph3}</p>
                 </div>
 
-                <blockquote className="mt-7 max-w-[50ch] border-l border-[#c7a359] pl-4 font-serif text-[16px] leading-[1.6] italic text-[#182738]">
+                <blockquote className="mt-6 max-w-[50ch] border-l border-[#c7a359] pl-4 font-serif text-[15.5px] leading-[1.6] italic text-[#182738] sm:text-[16px]">
                   {copy.heritage.quote}
                 </blockquote>
               </div>
@@ -193,40 +191,67 @@ export default function App() {
                 <PhotoUploadSlot
                   slotId="heritage-community"
                   label={copy.heritage.photoLabel}
-                  hint={copy.heritage.photoHint}
-                  uploadButtonText={copy.photoSlot.uploadButton}
+                  defaultPhotoUrl={DEMO_MEDIA_ASSETS.heritageCommunity}
                   replaceButtonText={copy.photoSlot.replaceButton}
-                  removeButtonText={copy.photoSlot.removeButton}
-                  formatsHint={copy.photoSlot.formatsHint}
                   variant="heritage"
                 />
               </div>
             </div>
 
-            {/* Institutional Heritage Attribution Ledger */}
-            <div className="mt-12 grid gap-6 border-t border-[#e9e2d5] pt-8 md:grid-cols-2 md:gap-0">
-              <div className="md:pr-8 lg:pr-12">
-                <p className="text-[10.5px] font-semibold tracking-[0.18em] text-[#a88339]">
-                  {copy.heritage.visionerLabel}
-                </p>
-                <p className="mt-1.5 font-serif text-[19px] font-semibold text-[#0a1b30]">
-                  {copy.heritage.visionerName}
-                </p>
-                <p className="mt-1 text-[13.5px] leading-relaxed text-[#5c6573]">
-                  {copy.heritage.visionerMeta}
-                </p>
+            {/* Institutional Leadership & Spiritual Covering Portrait Cards */}
+            <div className="mt-10 border-t border-[#e9e2d5] pt-8 sm:mt-12 sm:pt-10">
+              <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
+                {/* Visioner Portrait Card — Pastor Sa'amo Shagbaor James */}
+                <article className="flex items-start gap-4 rounded-2xl border border-[#ece5d8] bg-[#faf8f4] p-4 shadow-[0_8px_24px_rgba(10,27,48,0.04)] sm:gap-5 sm:p-5">
+                  <div className="w-[100px] shrink-0 sm:w-[126px]">
+                    <PhotoUploadSlot
+                      slotId="leader-visioner"
+                      label={copy.heritage.visionerName}
+                      defaultPhotoUrl={DEMO_MEDIA_ASSETS.visionerPortrait}
+                      replaceButtonText={copy.photoSlot.replaceButton}
+                      variant="portrait"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1 pt-0.5">
+                    <p className="text-[10px] font-semibold tracking-[0.16em] text-[#a88339] sm:text-[10.5px]">
+                      {copy.heritage.visionerLabel}
+                    </p>
+                    <h3 className="mt-1.5 font-serif text-[18px] leading-snug font-semibold text-[#0a1b30] sm:text-[20px]">
+                      {copy.heritage.visionerName}
+                    </h3>
+                    <p className="mt-2 text-[12.5px] leading-relaxed text-[#5c6573] sm:text-[13px]">
+                      {copy.heritage.visionerMeta}
+                    </p>
+                  </div>
+                </article>
+
+                {/* Spiritual Father & Mentor Portrait Card — Pastor John Wanda */}
+                <article className="flex items-start gap-4 rounded-2xl border border-[#ece5d8] bg-[#faf8f4] p-4 shadow-[0_8px_24px_rgba(10,27,48,0.04)] sm:gap-5 sm:p-5">
+                  <div className="w-[100px] shrink-0 sm:w-[126px]">
+                    <PhotoUploadSlot
+                      slotId="leader-mentor"
+                      label={copy.heritage.spiritualFatherName}
+                      defaultPhotoUrl={DEMO_MEDIA_ASSETS.mentorPortrait}
+                      replaceButtonText={copy.photoSlot.replaceButton}
+                      variant="portrait"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1 pt-0.5">
+                    <p className="text-[10px] font-semibold tracking-[0.16em] text-[#a88339] sm:text-[10.5px]">
+                      {copy.heritage.spiritualFatherLabel}
+                    </p>
+                    <h3 className="mt-1.5 font-serif text-[18px] leading-snug font-semibold text-[#0a1b30] sm:text-[20px]">
+                      {copy.heritage.spiritualFatherName}
+                    </h3>
+                    <p className="mt-2 text-[12.5px] leading-relaxed text-[#5c6573] sm:text-[13px]">
+                      {copy.heritage.spiritualFatherMeta}
+                    </p>
+                  </div>
+                </article>
               </div>
-              <div className="border-t border-[#e9e2d5] pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-8 lg:pl-12">
-                <p className="text-[10.5px] font-semibold tracking-[0.18em] text-[#a88339]">
-                  {copy.heritage.spiritualFatherLabel}
-                </p>
-                <p className="mt-1.5 font-serif text-[19px] font-semibold text-[#0a1b30]">
-                  {copy.heritage.spiritualFatherName}
-                </p>
-                <p className="mt-1 text-[13.5px] leading-relaxed text-[#5c6573]">
-                  {copy.heritage.spiritualFatherMeta}
-                </p>
-              </div>
+              <p className="mt-3.5 text-center text-[11.5px] text-[#737b87]">
+                Representative photographs shown — select the camera icon on any image to upload your official photograph.
+              </p>
             </div>
           </div>
         </section>
@@ -234,7 +259,7 @@ export default function App() {
         {/* Vision & Mission Section */}
         <section
           id="vision-mission"
-          className="scroll-mt-[72px] border-y border-[#eee8dc] bg-[#f5f1e9] py-16 sm:py-20 lg:py-24"
+          className="scroll-mt-[72px] border-y border-[#eee8dc] bg-[#f5f1e9] py-11 sm:py-16 lg:py-24"
         >
           <div className="mx-auto max-w-[1180px] px-4 sm:px-6 lg:px-8">
             <div className="text-center">
@@ -313,7 +338,7 @@ export default function App() {
         </section>
 
         {/* What We Do & Partnership Section */}
-        <section id="partnership" className="scroll-mt-[72px] bg-white py-16 sm:py-20 lg:py-24">
+        <section id="partnership" className="scroll-mt-[72px] bg-white py-11 sm:py-16 lg:py-24">
           <div className="mx-auto max-w-[1180px] px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-3xl text-center">
               <p className="text-[11px] font-semibold tracking-[0.2em] text-[#a88339]">

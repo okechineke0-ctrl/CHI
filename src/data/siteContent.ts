@@ -40,6 +40,13 @@ export type ModalKey =
 
 export const LOGO_ASSET_PATH = '/assets/aistudio/grok_1797948166317_65e0f5ad.jpg';
 
+export const DEMO_MEDIA_ASSETS = {
+  heroCongregation: '/src/assets/images/hero_congregation_1798013293384.jpg',
+  heritageCommunity: '/src/assets/images/heritage_community_1798013294957.jpg',
+  visionerPortrait: '/src/assets/images/visioner_portrait_1798013294851.jpg',
+  mentorPortrait: '/src/assets/images/mentor_portrait_1798013293089.jpg',
+} as const;
+
 export const ORGANIZATION_INFO = {
   name: 'Christ Heritage International',
   acronym: 'CHI',
