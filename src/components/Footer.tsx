@@ -24,7 +24,7 @@ function readSavedNewsletter(): string | null {
 export function Footer({ copy, onNavigateSection, onOpenModal }: FooterProps) {
   const [email, setEmail] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [copiedBank, setCopiedBank] = useState(false);
+  const [copiedBankId, setCopiedBankId] = useState<string | null>(null);
   const [subscribedEmail, setSubscribedEmail] = useState<string | null>(() =>
     readSavedNewsletter()
   );
@@ -47,11 +47,11 @@ export function Footer({ copy, onNavigateSection, onOpenModal }: FooterProps) {
     }
   };
 
-  const handleCopyAccount = async () => {
+  const handleCopyAccount = async (id: string, accountNumber: string) => {
     try {
-      await navigator.clipboard.writeText(ORGANIZATION_INFO.bankAccount.accountNumber);
-      setCopiedBank(true);
-      window.setTimeout(() => setCopiedBank(false), 2000);
+      await navigator.clipboard.writeText(accountNumber);
+      setCopiedBankId(id);
+      window.setTimeout(() => setCopiedBankId((curr) => (curr === id ? null : curr)), 2000);
     } catch {
       // Ignore clipboard failures.
     }
@@ -63,8 +63,8 @@ export function Footer({ copy, onNavigateSection, onOpenModal }: FooterProps) {
       className="border-t border-[#c7a359]/60 bg-[#071424] text-slate-300"
     >
       <div className="mx-auto max-w-[1180px] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.25fr_0.65fr_1.1fr] lg:gap-12">
-          {/* Column 1: Brand & Real Contact Details */}
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.35fr_0.55fr_1.1fr] lg:gap-12">
+          {/* Column 1: Brand & Contact Details */}
           <div>
             <a
               href="#home"
@@ -77,7 +77,7 @@ export function Footer({ copy, onNavigateSection, onOpenModal }: FooterProps) {
               <BrandLogo variant="footer" />
             </a>
 
-            <p className="mt-4 max-w-xs text-[13.5px] leading-relaxed text-slate-400">
+            <p className="mt-4 max-w-sm text-[13.5px] leading-relaxed text-slate-400">
               {copy.footer.tagline}
             </p>
 
@@ -102,29 +102,63 @@ export function Footer({ copy, onNavigateSection, onOpenModal }: FooterProps) {
                   WhatsApp: {ORGANIZATION_INFO.whatsappDisplay}
                 </a>
               </li>
-              <li className="flex items-center gap-2.5">
-                <Landmark className="h-4 w-4 shrink-0 text-[#c9a55c]" aria-hidden="true" />
-                <span className="tabular-nums">
-                  {ORGANIZATION_INFO.bankAccount.bankName}:{' '}
-                  {ORGANIZATION_INFO.bankAccount.accountNumber} ({ORGANIZATION_INFO.bankAccount.accountName})
-                </span>
-                <button
-                  type="button"
-                  onClick={handleCopyAccount}
-                  aria-label="Copy Zenith Bank account number"
-                  className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium text-[#d6b672] transition-colors hover:bg-[#112743]"
-                >
-                  <Copy className="h-3 w-3" aria-hidden="true" />
-                  <span>{copiedBank ? 'Copied' : 'Copy'}</span>
-                </button>
+
+              <li className="flex items-start gap-2.5 pt-1">
+                <Landmark className="mt-0.5 h-4 w-4 shrink-0 text-[#c9a55c]" aria-hidden="true" />
+                <div className="space-y-2">
+                  {ORGANIZATION_INFO.bankAccounts.map((acct) => (
+                    <div key={acct.id} className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                      <span className="tabular-nums">
+                        {acct.bankName}: {acct.accountNumber}{' '}
+                        <span className="text-slate-400">({acct.accountName})</span>
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleCopyAccount(acct.id, acct.accountNumber)}
+                        aria-label={`Copy ${acct.bankName} account number`}
+                        className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium text-[#d6b672] transition-colors hover:bg-[#112743]"
+                      >
+                        <Copy className="h-3 w-3" aria-hidden="true" />
+                        <span>{copiedBankId === acct.id ? 'Copied' : 'Copy'}</span>
+                      </button>
+                    </div>
+                  ))}
+                </div>
               </li>
-              <li className="flex items-start gap-2.5">
+
+              <li className="flex items-start gap-2.5 pt-1">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#c9a55c]" aria-hidden="true" />
                 <span>
-                  Spiritual Covering: {ORGANIZATION_INFO.spiritualFatherLocation}
+                  Spiritual Covering: {ORGANIZATION_INFO.spiritualCoveringFull}
                 </span>
               </li>
             </ul>
+
+            {/* Social / Follow Us */}
+            <div className="mt-5 border-t border-white/10 pt-4 text-[12.5px] leading-relaxed text-slate-300">
+              <p className="text-[10.5px] font-semibold tracking-[0.14em] text-[#c9a55c] uppercase">
+                Follow Us
+              </p>
+              <p className="mt-1.5">
+                Facebook Page:{' '}
+                <span className="text-white">{ORGANIZATION_INFO.socials.facebookPage}</span>
+              </p>
+              <p className="mt-0.5">
+                Facebook Account:{' '}
+                <span className="text-white">{ORGANIZATION_INFO.socials.facebookAccount}</span>
+              </p>
+              <p className="mt-0.5">
+                Instagram:{' '}
+                <a
+                  href={ORGANIZATION_INFO.socials.instagramHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white underline decoration-[#c9a55c]/50 underline-offset-2 transition-colors hover:text-[#d6b672]"
+                >
+                  {ORGANIZATION_INFO.socials.instagramHandle}
+                </a>
+              </p>
+            </div>
           </div>
 
           {/* Column 2: Quick Links */}
@@ -149,6 +183,13 @@ export function Footer({ copy, onNavigateSection, onOpenModal }: FooterProps) {
               className="w-fit text-left text-[13.5px] text-slate-300 transition-colors hover:text-[#d6b672] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a55c]"
             >
               {copy.footer.links.ministries}
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigateSection('gallery')}
+              className="w-fit text-left text-[13.5px] text-slate-300 transition-colors hover:text-[#d6b672] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a55c]"
+            >
+              {copy.footer.links.gallery}
             </button>
             <button
               type="button"

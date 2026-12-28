@@ -6,7 +6,6 @@ import {
   Copy,
   HeartHandshake,
   Landmark,
-  MapPin,
   MessageCircle,
   Phone,
   Search,
@@ -332,10 +331,11 @@ export function SiteModals({
               Pentecostal-based faith body of Christ.
             </p>
             <p>
-              Financial contributions are made directly to the designated Zenith Bank
-              account listed on this site ({ORGANIZATION_INFO.bankAccount.accountName} ·{' '}
-              {ORGANIZATION_INFO.bankAccount.accountNumber}). This website does not
-              process card payments directly.
+              Financial contributions are made directly to the designated bank accounts
+              listed on this site: Zenith Bank (4212103773 · SA&apos;AMO JAMES), OPay
+              (8169220071 · Sa&apos;amo Shagbaor James), and Moniepoint (8169220071 ·
+              Sa&apos;amo Shagbaor James). This website does not process card payments
+              directly.
             </p>
           </div>
         </ModalContainer>
@@ -344,13 +344,13 @@ export function SiteModals({
 }
 
 function FinancialGivingModal({ onClose }: { onClose: () => void }) {
-  const [copied, setCopied] = useState(false);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  const handleCopy = async () => {
+  const handleCopy = async (id: string, accountNumber: string) => {
     try {
-      await navigator.clipboard.writeText(ORGANIZATION_INFO.bankAccount.accountNumber);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      await navigator.clipboard.writeText(accountNumber);
+      setCopiedId(id);
+      window.setTimeout(() => setCopiedId((curr) => (curr === id ? null : curr)), 2000);
     } catch {
       // Ignore clipboard failures.
     }
@@ -370,42 +370,33 @@ function FinancialGivingModal({ onClose }: { onClose: () => void }) {
             <span>OFFICIAL BANK TRANSFER DETAILS</span>
           </div>
 
-          <dl className="mt-4 grid gap-4 sm:grid-cols-3">
-            <div>
-              <dt className="text-[11px] uppercase tracking-[0.12em] text-slate-400">
-                Account Name
-              </dt>
-              <dd className="mt-1 font-serif text-lg font-semibold text-white">
-                {ORGANIZATION_INFO.bankAccount.accountName}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-[11px] uppercase tracking-[0.12em] text-slate-400">
-                Bank Name
-              </dt>
-              <dd className="mt-1 font-serif text-lg font-semibold text-white">
-                {ORGANIZATION_INFO.bankAccount.bankName}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-[11px] uppercase tracking-[0.12em] text-slate-400">
-                Account Number
-              </dt>
-              <dd className="mt-1 flex items-center gap-2.5">
-                <span className="font-serif text-xl font-semibold tracking-wider text-[#d5b672] tabular-nums">
-                  {ORGANIZATION_INFO.bankAccount.accountNumber}
-                </span>
+          <div className="mt-4 space-y-3">
+            {ORGANIZATION_INFO.bankAccounts.map((acct) => (
+              <div
+                key={acct.id}
+                className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3"
+              >
+                <div>
+                  <p className="text-[11px] font-semibold tracking-[0.1em] text-slate-300 uppercase">
+                    {acct.bankName}
+                  </p>
+                  <p className="mt-0.5 font-serif text-xl font-semibold tracking-wider text-[#d5b672] tabular-nums">
+                    {acct.accountNumber}
+                  </p>
+                  <p className="text-xs text-slate-200">{acct.accountName}</p>
+                </div>
                 <button
                   type="button"
-                  onClick={handleCopy}
-                  className="inline-flex items-center gap-1 rounded-md border border-[#d5b672]/40 bg-[#193355] px-2.5 py-1 text-[11px] font-semibold text-white transition-colors hover:border-[#d5b672] hover:bg-[#20406a]"
+                  onClick={() => handleCopy(acct.id, acct.accountNumber)}
+                  aria-label={`Copy ${acct.bankName} account number`}
+                  className="inline-flex min-h-8 items-center gap-1 rounded-md border border-[#d5b672]/40 bg-[#193355] px-3 py-1.5 text-[11px] font-semibold text-white transition-colors hover:border-[#d5b672] hover:bg-[#20406a]"
                 >
                   <Copy className="h-3 w-3 text-[#d5b672]" aria-hidden="true" />
-                  <span>{copied ? 'Copied' : 'Copy'}</span>
+                  <span>{copiedId === acct.id ? 'Copied' : 'Copy'}</span>
                 </button>
-              </dd>
-            </div>
-          </dl>
+              </div>
+            ))}
+          </div>
 
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-4 text-xs text-slate-200">
             <a
@@ -481,28 +472,47 @@ function ContactModal({ onClose }: { onClose: () => void }) {
       onClose={onClose}
     >
       <div className="space-y-5">
-        <div className="grid gap-3 rounded-xl bg-[#faf8f4] p-4 text-xs text-[#4c5767] sm:grid-cols-3">
-          <a
-            href={ORGANIZATION_INFO.phoneHref}
-            className="flex items-center gap-2 transition-colors hover:text-[#0a1b30]"
-          >
-            <Phone className="h-4 w-4 shrink-0 text-[#a88339]" aria-hidden="true" />
-            <span className="tabular-nums font-medium">{ORGANIZATION_INFO.phoneDisplay}</span>
-          </a>
-          <a
-            href={ORGANIZATION_INFO.whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 transition-colors hover:text-[#0a1b30]"
-          >
-            <MessageCircle className="h-4 w-4 shrink-0 text-[#a88339]" aria-hidden="true" />
-            <span className="tabular-nums font-medium">
-              WA: {ORGANIZATION_INFO.whatsappDisplay}
-            </span>
-          </a>
-          <div className="flex items-center gap-2">
-            <MapPin className="h-4 w-4 shrink-0 text-[#a88339]" aria-hidden="true" />
-            <span>{ORGANIZATION_INFO.spiritualFatherLocation}</span>
+        <div className="space-y-3 rounded-xl bg-[#faf8f4] p-4 text-xs text-[#4c5767]">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <a
+              href={ORGANIZATION_INFO.phoneHref}
+              className="flex items-center gap-2 transition-colors hover:text-[#0a1b30]"
+            >
+              <Phone className="h-4 w-4 shrink-0 text-[#a88339]" aria-hidden="true" />
+              <span className="tabular-nums font-medium">{ORGANIZATION_INFO.phoneDisplay}</span>
+            </a>
+            <a
+              href={ORGANIZATION_INFO.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 transition-colors hover:text-[#0a1b30]"
+            >
+              <MessageCircle className="h-4 w-4 shrink-0 text-[#a88339]" aria-hidden="true" />
+              <span className="tabular-nums font-medium">
+                WA: {ORGANIZATION_INFO.whatsappDisplay}
+              </span>
+            </a>
+          </div>
+          <div className="grid gap-1.5 border-t border-[#e9e2d5] pt-3 sm:grid-cols-2">
+            <p>
+              <span className="font-semibold text-[#0a1b30]">Facebook Page:</span>{' '}
+              {ORGANIZATION_INFO.socials.facebookPage}
+            </p>
+            <p>
+              <span className="font-semibold text-[#0a1b30]">Facebook Account:</span>{' '}
+              {ORGANIZATION_INFO.socials.facebookAccount}
+            </p>
+            <p className="sm:col-span-2">
+              <span className="font-semibold text-[#0a1b30]">Instagram:</span>{' '}
+              <a
+                href={ORGANIZATION_INFO.socials.instagramHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[#0a1b30] underline decoration-[#c7a359]/60 underline-offset-2 hover:text-[#a88339]"
+              >
+                {ORGANIZATION_INFO.socials.instagramHandle}
+              </a>
+            </p>
           </div>
         </div>
 
@@ -690,7 +700,6 @@ function SearchModal({
           autoFocus
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search Zenith Bank, John Wanda, James 1:27, partnership..."
           className="min-h-11 w-full rounded-md border border-[#dcd5c9] py-2 pr-4 pl-10 text-sm text-[#182433] focus:border-[#c9a55c] focus:outline-none"
         />
       </div>

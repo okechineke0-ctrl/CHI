@@ -19,7 +19,8 @@ test('all declared locales provide complete headline, nav, leadership, partnersh
     assert.ok(copy.heritage.spiritualFatherMeta.includes('Wukari'));
     assert.ok(copy.heritage.spiritualFatherMeta.includes('Nigeria'));
     assert.equal(copy.visionMission.visionBullets.length, 3);
-    assert.equal(copy.visionMission.missionBullets.length, 3);
+    assert.ok(copy.visionMission.missionParagraph2.length > 0);
+    assert.ok(copy.gallery.heading.length > 0);
     assert.ok(copy.visionMission.christlikeQuote.length > 0);
     assert.ok(copy.partnership.whatWeDoBody.length > 0);
     assert.ok(copy.funding.financialPromiseQuote.length > 0);
@@ -27,19 +28,23 @@ test('all declared locales provide complete headline, nav, leadership, partnersh
   }
 });
 
-test('real organization data matches all 6 handwritten pages verbatim', () => {
+test('real organization data matches updated ministry details and banking accounts', () => {
   assert.equal(ORGANIZATION_INFO.name, 'Christ Heritage International');
   assert.equal(ORGANIZATION_INFO.acronym, 'CHI');
   assert.equal(ORGANIZATION_INFO.visioner, "Pastor Sa'amo Shagbaor James");
   assert.equal(ORGANIZATION_INFO.spiritualFather, 'Pastor John Wanda');
   assert.equal(
     ORGANIZATION_INFO.spiritualFatherMinistry,
-    'School of the Spirit Prayer and Prophetic Ministry'
+    'School of the Spirit Prophetic and Prayer Ministry'
   );
   assert.equal(ORGANIZATION_INFO.spiritualFatherLocation, 'Wukari, Taraba State, Nigeria');
+  assert.equal(ORGANIZATION_INFO.bankAccounts.length, 3);
   assert.equal(ORGANIZATION_INFO.bankAccount.accountName, "SA'AMO JAMES");
   assert.equal(ORGANIZATION_INFO.bankAccount.bankName, 'Zenith Bank');
   assert.equal(ORGANIZATION_INFO.bankAccount.accountNumber, '4212103773');
+  assert.equal(ORGANIZATION_INFO.socials.facebookPage, 'Christ Heritage International');
+  assert.equal(ORGANIZATION_INFO.socials.facebookAccount, "James Sa'amo");
+  assert.equal(ORGANIZATION_INFO.socials.instagramHandle, '@jamessaamo');
   assert.equal(ORGANIZATION_INFO.phoneDisplay, '08169220071');
   assert.equal(ORGANIZATION_INFO.whatsappDisplay, '08125992862');
   assert.equal(PARTNER_GROUPS.length, 7);
@@ -47,14 +52,14 @@ test('real organization data matches all 6 handwritten pages verbatim', () => {
   assert.equal(SCRIPTURE_ANCHORS.length, 8);
 });
 
-test('English copy and search index contain all names, scriptures, locations, and banking details', () => {
+test('English copy and search index contain all names, scriptures, locations, socials, and banking details', () => {
   const en = getCopy('en');
   const fullText = JSON.stringify({ en, SEARCH_ENTRIES, ORGANIZATION_INFO });
   const required = [
     'Christ Heritage International',
     "Pastor Sa'amo Shagbaor James",
     'Pastor John Wanda',
-    'School of the Spirit Prayer and Prophetic Ministry',
+    'School of the Spirit Prophetic and Prayer Ministry',
     'Wukari, Taraba State, Nigeria',
     'Pentecostal-based faith body of Christ',
     'Luke 2:52',
@@ -68,8 +73,13 @@ test('English copy and search index contain all names, scriptures, locations, an
     "SA'AMO JAMES",
     'Zenith Bank',
     '4212103773',
+    'OPay',
+    'Moniepoint',
+    '8169220071',
     '08169220071',
     '08125992862',
+    "James Sa'amo",
+    '@jamessaamo',
     'orphans and widows',
     'favour in the sight of God and man',
   ];

@@ -60,9 +60,15 @@ export interface SiteCopy {
     missionTitle: string;
     missionScriptures: string;
     missionStatement: string;
-    missionBullets: [string, string, string];
+    missionParagraph2: string;
     christlikeLabel: string;
     christlikeQuote: string;
+  };
+  gallery: {
+    eyebrow: string;
+    heading: string;
+    subheading: string;
+    emptyHint: string;
   };
   partnership: {
     heading: string;
@@ -96,6 +102,7 @@ export interface SiteCopy {
     links: {
       about: string;
       visionMission: string;
+      gallery: string;
       funding: string;
       ministries: string;
       events: string;
@@ -145,21 +152,21 @@ const COPY_BY_LOCALE: Record<SupportedLocale, SiteCopy> = {
       heading: 'Our Heritage & Purpose',
       subheading: 'About Christ Heritage International & the Visioner',
       paragraph1:
-        "Christ Heritage International was founded by God through His servant, Pastor Sa'amo Shagbaor James. By the help and grace of God upon his life, he had the experience of God just like the way Jesus Christ did in Luke 2:52—growing in wisdom, stature, and favour in the sight of God and man.",
+        "Christ Heritage International was founded by God through His servant, Pastor Sa'amo Shagbaor James. By the help and grace of God upon his life, he came into a personal experience of God patterned after the way Jesus Christ grew in Luke 2:52—increasing in wisdom, stature, and favour in the sight of God and man.",
       paragraph2:
-        "Living the experiential life of 1 Corinthians 2:12 and Ephesians 4:7–8 through the ministry of Luke 2:52, Pastor Sa'amo Shagbaor James continued to grow until he saw what was written concerning his life and godliness in Hebrews 10:7. From that scripture, he saw and received the ministry's name, the vision's name, its aim, and its mission.",
+        "As he walked in the reality of 1 Corinthians 2:12 and Ephesians 4:7–8 through the ministry of Luke 2:52, he continued to grow until God opened his eyes to what was written concerning his life and godliness (Hebrews 10:7). From there, he received the name, the vision, the aim, and the mission of Christ Heritage International.",
       paragraph3:
-        "Rooted in spiritual heritage and accountability, the Visioner's Spiritual Father is Pastor John Wanda of the School of the Spirit Prayer and Prophetic Ministry, Wukari, Taraba State, Nigeria.",
+        "That mandate is born from 1 Corinthians 2:12 and Ephesians 4:7–8 working in alignment with Luke 2:52, toward the unity of the faith and the knowledge of the Son of God. Under spiritual covering and accountability, the Visioner's Spiritual Father is Pastor John Wanda of the School of the Spirit Prophetic and Prayer Ministry, Wukari, Taraba State, Nigeria.",
       quote:
         '“Till we all come in the unity of the faith, and of the knowledge of the Son of God, unto a perfect man, unto the measure of the stature of the fulness of Christ.” — Ephesians 4:13',
-      visionerLabel: 'FOUNDED BY GOD THROUGH HIS SERVANT · VISIONER',
+      visionerLabel: 'VISIONER',
       visionerName: "Pastor Sa'amo Shagbaor James",
       visionerMeta:
-        'Ministry Anchor: Luke 2:52 · Hebrews 10:7 · 1 Corinthians 2:12 · Ephesians 4:7–8',
+        'Founded through His servant · Luke 2:52 · Hebrews 10:7 · 1 Corinthians 2:12 · Ephesians 4:7–8',
       spiritualFatherLabel: 'SPIRITUAL FATHER',
       spiritualFatherName: 'Pastor John Wanda',
       spiritualFatherMeta:
-        'School of the Spirit Prayer and Prophetic Ministry, Wukari, Taraba State, Nigeria',
+        'School of the Spirit Prophetic and Prayer Ministry, Wukari, Taraba State, Nigeria',
       photoLabel: 'Heritage & Community Photo',
       photoHint: 'Click or drag and drop to upload your community photograph',
     },
@@ -179,14 +186,18 @@ const COPY_BY_LOCALE: Record<SupportedLocale, SiteCopy> = {
       missionScriptures: 'Luke 2:52 · 1 Corinthians 2:12 · Ephesians 4:7–8 · Ephesians 4:13',
       missionStatement:
         'To increase and grow just like the way Jesus Christ grew and increased in wisdom and stature, and in favour with God and man (Luke 2:52), with the help of spiritual gift and truth given to us by God in 1 Corinthians 2:12 and Ephesians 4:7–8.',
-      missionBullets: [
-        'Working alignment of 1 Corinthians 2:12, Ephesians 4:7–8, and Luke 2:52',
-        'Coming in the unity of the faith and knowledge of the Son of God',
-        'Unto a perfect man, the measure of the stature of the fulness of Christ (Ephesians 4:13)',
-      ],
+      missionParagraph2:
+        'Working in alignment with Luke 2:52, we labor till we all come in the unity of the faith, and of the knowledge of the Son of God, unto a perfect man, unto the measure of the stature of the fulness of Christ (Ephesians 4:13).',
       christlikeLabel: 'LIVING AS CHRISTLIKE · JAMES 1:27',
       christlikeQuote:
         '“Pure and genuine religion in the sight of God the Father means caring for orphans and widows in their distress and refusing to let the world corrupt us.”',
+    },
+    gallery: {
+      eyebrow: 'MINISTRY GALLERY',
+      heading: 'Moments & Fellowship',
+      subheading:
+        'A dedicated space for photographs from our worship gatherings, outreach visits, and shared community life.',
+      emptyHint: 'Select a frame to view it closely or update the photograph.',
     },
     partnership: {
       heading: 'What We Do & Partnership',
@@ -208,7 +219,7 @@ const COPY_BY_LOCALE: Record<SupportedLocale, SiteCopy> = {
       donationsTitle: 'Gifts & Donations',
       donationsBody:
         'Support from partners, family, and friends sharing a burden for the fulfillment of the Great Commission across nations.',
-      donationsNote: 'Mark 16:15 · Zenith Bank 4212103773',
+      donationsNote: 'Mark 16:15 · Zenith Bank, OPay & Moniepoint',
       partnershipsTitle: 'Faith Partnerships',
       partnershipsBody:
         'Individuals, student fellowships, prayer groups, business men and women, professionals, and other body of Christ standing together.',
@@ -224,10 +235,11 @@ const COPY_BY_LOCALE: Record<SupportedLocale, SiteCopy> = {
     },
     footer: {
       tagline:
-        'A Pentecostal-based faith body of Christ founded through Pastor Sa\'amo Shagbaor James, rooted in Luke 2:52 and Ephesians 4:13.',
+        "A Pentecostal-based faith body of Christ founded through Pastor Sa'amo Shagbaor James, rooted in Luke 2:52 and Ephesians 4:13.",
       links: {
         about: 'About Us',
         visionMission: 'Vision & Mission',
+        gallery: 'Gallery',
         funding: 'How We Are Funded',
         ministries: 'Partnership',
         events: 'Outreaches',
@@ -235,7 +247,7 @@ const COPY_BY_LOCALE: Record<SupportedLocale, SiteCopy> = {
       },
       newsletterTitle: 'Join Our Community',
       newsletterBody:
-        'Leave your email to keep ministry updates saved locally on this device, or reach us directly via phone or WhatsApp.',
+        'Leave your email to stay connected with Christ Heritage International, or reach us directly via phone or WhatsApp.',
       emailPlaceholder: 'Enter email address',
       subscribe: 'Subscribe',
       subscribedMessage: 'Thank you for joining the Christ Heritage community.',
@@ -280,17 +292,17 @@ const COPY_BY_LOCALE: Record<SupportedLocale, SiteCopy> = {
       paragraph2:
         "Vivant 1 Corinthiens 2:12 et Éphésiens 4:7–8 à travers le ministère de Luc 2:52, le pasteur Sa'amo Shagbaor James a discerné ce qui était écrit concernant sa vie et sa piété dans Hébreux 10:7, où il reçut le nom, la vision, le but et la mission.",
       paragraph3:
-        "Le père spirituel du Visionnaire est le pasteur John Wanda de la School of the Spirit Prayer and Prophetic Ministry, Wukari, Taraba State, Nigeria.",
+        "Le père spirituel du Visionnaire est le pasteur John Wanda de la School of the Spirit Prophetic and Prayer Ministry, Wukari, Taraba State, Nigeria.",
       quote:
         '« Jusqu’à ce que nous soyons tous parvenus à l’unité de la foi et de la connaissance du Fils de Dieu, à l’état d’homme fait, à la mesure de la stature parfaite de Christ. » — Éphésiens 4:13',
-      visionerLabel: 'FONDÉ PAR DIEU PAR SON SERVITEUR · VISIONNAIRE',
+      visionerLabel: 'VISIONNAIRE',
       visionerName: "Pasteur Sa'amo Shagbaor James",
       visionerMeta:
         'Ancrage biblique : Luc 2:52 · Hébreux 10:7 · 1 Corinthiens 2:12 · Éphésiens 4:7–8',
       spiritualFatherLabel: 'PÈRE SPIRITUEL',
       spiritualFatherName: 'Pasteur John Wanda',
       spiritualFatherMeta:
-        'School of the Spirit Prayer and Prophetic Ministry, Wukari, Taraba State, Nigeria',
+        'School of the Spirit Prophetic and Prayer Ministry, Wukari, Taraba State, Nigeria',
       photoLabel: 'Photo de la communauté',
       photoHint: 'Cliquez ou déposez une image pour ajouter la photo communautaire',
     },
@@ -310,14 +322,18 @@ const COPY_BY_LOCALE: Record<SupportedLocale, SiteCopy> = {
       missionScriptures: 'Luc 2:52 · 1 Corinthiens 2:12 · Éphésiens 4:7–8 · Éphésiens 4:13',
       missionStatement:
         'Croître comme Jésus-Christ en sagesse, en stature et en grâce devant Dieu et les hommes (Luc 2:52), par le don spirituel et la vérité (1 Corinthiens 2:12, Éphésiens 4:7–8).',
-      missionBullets: [
-        'Alignement de 1 Corinthiens 2:12, Éphésiens 4:7–8 et Luc 2:52',
-        'Unité de la foi et connaissance du Fils de Dieu',
-        'Mesure de la stature parfaite de Christ (Éphésiens 4:13)',
-      ],
+      missionParagraph2:
+        'En harmonie avec Luc 2:52, nous œuvrons jusqu’à ce que nous parvenions tous à l’unité de la foi et de la connaissance du Fils de Dieu, à la mesure de la stature parfaite de Christ (Éphésiens 4:13).',
       christlikeLabel: 'VIVRE COMME CHRIST · JACQUES 1:27',
       christlikeQuote:
         '« La religion pure et sans tache devant Dieu le Père consiste à visiter les orphelins et les veuves dans leurs afflictions, et à se préserver des souillures du monde. »',
+    },
+    gallery: {
+      eyebrow: 'GALERIE DU MINISTÈRE',
+      heading: 'Moments et communion',
+      subheading:
+        'Un espace dédié aux photographies de nos rassemblements, visites missionnaires et temps de communion.',
+      emptyHint: 'Sélectionnez une photo pour l’agrandir ou la mettre à jour.',
     },
     partnership: {
       heading: 'Ce que nous faisons & Partenariat',
@@ -339,7 +355,7 @@ const COPY_BY_LOCALE: Record<SupportedLocale, SiteCopy> = {
       donationsTitle: 'Dons et offrandes',
       donationsBody:
         'Soutien de nos partenaires, familles et amis engagés pour la Grande Commission.',
-      donationsNote: 'Marc 16:15 · Zenith Bank 4212103773',
+      donationsNote: 'Marc 16:15 · Zenith Bank, OPay & Moniepoint',
       partnershipsTitle: 'Partenariats de foi',
       partnershipsBody:
         'Individus, groupes étudiants, groupes de prière, entrepreneurs, professionnels et Églises.',
@@ -359,6 +375,7 @@ const COPY_BY_LOCALE: Record<SupportedLocale, SiteCopy> = {
       links: {
         about: 'À propos',
         visionMission: 'Vision & Mission',
+        gallery: 'Galerie',
         funding: 'Financement',
         ministries: 'Partenariat',
         events: 'Actions',
@@ -411,17 +428,17 @@ const COPY_BY_LOCALE: Record<SupportedLocale, SiteCopy> = {
       paragraph2:
         "Viviendo 1 Corintios 2:12 y Efesios 4:7–8 mediante Lucas 2:52, comprendió lo escrito sobre su vida y piedad en Hebreos 10:7 y allí recibió el nombre, la visión, el propósito y la misión.",
       paragraph3:
-        "El padre espiritual del Visionario es el pastor John Wanda de la School of the Spirit Prayer and Prophetic Ministry, Wukari, Taraba State, Nigeria.",
+        "El padre espiritual del Visionario es el pastor John Wanda de la School of the Spirit Prophetic and Prayer Ministry, Wukari, Taraba State, Nigeria.",
       quote:
         '“Hasta que todos lleguemos a la unidad de la fe y del conocimiento del Hijo de Dios, a un varón perfecto, a la medida de la estatura de la plenitud de Cristo.” — Efesios 4:13',
-      visionerLabel: 'FUNDADO POR DIOS A TRAVÉS DE SU SIERVO · VISIONARIO',
+      visionerLabel: 'VISIONARIO',
       visionerName: "Pastor Sa'amo Shagbaor James",
       visionerMeta:
         'Ancla bíblica: Lucas 2:52 · Hebreos 10:7 · 1 Corintios 2:12 · Efesios 4:7–8',
       spiritualFatherLabel: 'PADRE ESPIRITUAL',
       spiritualFatherName: 'Pastor John Wanda',
       spiritualFatherMeta:
-        'School of the Spirit Prayer and Prophetic Ministry, Wukari, Taraba State, Nigeria',
+        'School of the Spirit Prophetic and Prayer Ministry, Wukari, Taraba State, Nigeria',
       photoLabel: 'Foto de la comunidad',
       photoHint: 'Haz clic o arrastra una imagen para subir la foto comunitaria',
     },
@@ -441,14 +458,18 @@ const COPY_BY_LOCALE: Record<SupportedLocale, SiteCopy> = {
       missionScriptures: 'Lucas 2:52 · 1 Corintios 2:12 · Efesios 4:7–8 · Efesios 4:13',
       missionStatement:
         'Crecer como Jesucristo en sabiduría, estatura y gracia ante Dios y los hombres (Lucas 2:52), mediante el don espiritual y la verdad (1 Corintios 2:12, Efesios 4:7–8).',
-      missionBullets: [
-        'Alineación de 1 Corintios 2:12, Efesios 4:7–8 y Lucas 2:52',
-        'Unidad de la fe y conocimiento del Hijo de Dios',
-        'Medida de la estatura de la plenitud de Cristo (Efesios 4:13)',
-      ],
+      missionParagraph2:
+        'En alineación con Lucas 2:52, avanzamos hasta que todos lleguemos a la unidad de la fe y del conocimiento del Hijo de Dios, a la medida de la estatura de la plenitud de Cristo (Efesios 4:13).',
       christlikeLabel: 'VIVIR COMO CRISTO · SANTIAGO 1:27',
       christlikeQuote:
         '“La religión pura y sin mácula delante de Dios el Padre es cuidar a los huérfanos y a las viudas en sus tribulaciones y guardarse sin mancha del mundo.”',
+    },
+    gallery: {
+      eyebrow: 'GALERÍA DEL MINISTERIO',
+      heading: 'Momentos y comunión',
+      subheading:
+        'Un espacio dedicado a las fotografías de nuestras reuniones de adoración, alcances y vida en comunidad.',
+      emptyHint: 'Seleccione una imagen para ampliarla o actualizarla.',
     },
     partnership: {
       heading: 'Lo que hacemos y Alianzas',
@@ -470,7 +491,7 @@ const COPY_BY_LOCALE: Record<SupportedLocale, SiteCopy> = {
       donationsTitle: 'Ofrendas y donaciones',
       donationsBody:
         'Apoyo de socios, familiares y amigos comprometidos con la Gran Comisión.',
-      donationsNote: 'Marcos 16:15 · Zenith Bank 4212103773',
+      donationsNote: 'Marcos 16:15 · Zenith Bank, OPay & Moniepoint',
       partnershipsTitle: 'Alianzas de fe',
       partnershipsBody:
         'Individuos, fraternidades estudiantiles, grupos de oración, empresarios, profesionales e iglesias.',
@@ -490,6 +511,7 @@ const COPY_BY_LOCALE: Record<SupportedLocale, SiteCopy> = {
       links: {
         about: 'Nosotros',
         visionMission: 'Visión y Misión',
+        gallery: 'Galería',
         funding: 'Financiamiento',
         ministries: 'Alianzas',
         events: 'Alcances',
@@ -542,17 +564,17 @@ const COPY_BY_LOCALE: Record<SupportedLocale, SiteCopy> = {
       paragraph2:
         "Vivendo 1 Coríntios 2:12 e Efésios 4:7–8 através de Lucas 2:52, ele discerniu o que estava escrito sobre sua vida e piedade em Hebreus 10:7 e recebeu o nome, a visão, o propósito e a missão.",
       paragraph3:
-        "O pai espiritual do Visionário é o pastor John Wanda, da School of the Spirit Prayer and Prophetic Ministry, Wukari, Taraba State, Nigeria.",
+        "O pai espiritual do Visionário é o pastor John Wanda, da School of the Spirit Prophetic and Prayer Ministry, Wukari, Taraba State, Nigeria.",
       quote:
         '“Até que todos cheguemos à unidade da fé e ao conhecimento do Filho de Deus, a homem perfeito, à medida da estatura completa de Cristo.” — Efésios 4:13',
-      visionerLabel: 'FUNDADO POR DEUS POR MEIO DE SEU SERVO · VISIONÁRIO',
+      visionerLabel: 'VISIONÁRIO',
       visionerName: "Pastor Sa'amo Shagbaor James",
       visionerMeta:
         'Âncora bíblica: Lucas 2:52 · Hebreus 10:7 · 1 Coríntios 2:12 · Efésios 4:7–8',
       spiritualFatherLabel: 'PAI ESPIRITUAL',
       spiritualFatherName: 'Pastor John Wanda',
       spiritualFatherMeta:
-        'School of the Spirit Prayer and Prophetic Ministry, Wukari, Taraba State, Nigeria',
+        'School of the Spirit Prophetic and Prayer Ministry, Wukari, Taraba State, Nigeria',
       photoLabel: 'Foto da comunidade',
       photoHint: 'Clique ou arraste uma imagem para enviar a foto comunitária',
     },
@@ -572,14 +594,18 @@ const COPY_BY_LOCALE: Record<SupportedLocale, SiteCopy> = {
       missionScriptures: 'Lucas 2:52 · 1 Coríntios 2:12 · Efésios 4:7–8 · Efésios 4:13',
       missionStatement:
         'Crescer como Jesus Cristo em sabedoria, estatura e graça diante de Deus e dos homens (Lucas 2:52), pelo dom espiritual e pela verdade (1 Coríntios 2:12, Efésios 4:7–8).',
-      missionBullets: [
-        'Alinhamento de 1 Coríntios 2:12, Efésios 4:7–8 e Lucas 2:52',
-        'Unidade da fé e conhecimento do Filho de Deus',
-        'Medida da estatura completa de Cristo (Efésios 4:13)',
-      ],
+      missionParagraph2:
+        'Em alinhamento com Lucas 2:52, caminhamos até que todos cheguemos à unidade da fé e ao conhecimento do Filho de Deus, à medida da estatura completa de Cristo (Efésios 4:13).',
       christlikeLabel: 'VIVER COMO CRISTO · TIAGO 1:27',
       christlikeQuote:
         '“A religião pura e imaculada diante de Deus Pai é cuidar dos órfãos e das viúvas nas suas tribulações e guardar-se da corrupção do mundo.”',
+    },
+    gallery: {
+      eyebrow: 'GALERIA DO MINISTÉRIO',
+      heading: 'Momentos e comunhão',
+      subheading:
+        'Um espaço dedicado às fotografias dos nossos cultos, ações missionárias e comunhão.',
+      emptyHint: 'Selecione uma imagem para ampliar ou atualizar.',
     },
     partnership: {
       heading: 'O que fazemos e Parcerias',
@@ -601,7 +627,7 @@ const COPY_BY_LOCALE: Record<SupportedLocale, SiteCopy> = {
       donationsTitle: 'Ofertas e doações',
       donationsBody:
         'Apoio de parceiros, famílias e amigos com zelo pela Grande Comissão.',
-      donationsNote: 'Marcos 16:15 · Zenith Bank 4212103773',
+      donationsNote: 'Marcos 16:15 · Zenith Bank, OPay & Moniepoint',
       partnershipsTitle: 'Parcerias de fé',
       partnershipsBody:
         'Indivíduos, grupos estudantis, grupos de oração, empresários, profissionais e igrejas.',
@@ -621,6 +647,7 @@ const COPY_BY_LOCALE: Record<SupportedLocale, SiteCopy> = {
       links: {
         about: 'Sobre nós',
         visionMission: 'Visão e Missão',
+        gallery: 'Galeria',
         funding: 'Financiamento',
         ministries: 'Parcerias',
         events: 'Ações',

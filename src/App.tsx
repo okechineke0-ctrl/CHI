@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, Copy, Landmark, MessageCircle, Phone } from 'lucide-react';
 import { Footer } from './components/Footer';
+import { GallerySection } from './components/GallerySection';
 import { Header } from './components/Header';
 import {
   DonationsIcon,
@@ -40,7 +41,7 @@ export default function App() {
   const [locale, setLocale] = useState<SupportedLocale>(() => readInitialLocale());
   const [activeSection, setActiveSection] = useState<string>('home');
   const [activeModal, setActiveModal] = useState<ModalKey | null>(null);
-  const [copiedAccount, setCopiedAccount] = useState(false);
+  const [copiedAccountId, setCopiedAccountId] = useState<string | null>(null);
 
   const copy = getCopy(locale);
 
@@ -61,18 +62,18 @@ export default function App() {
     }
   };
 
-  const handleCopyAccount = async () => {
+  const handleCopyAccount = async (id: string, accountNumber: string) => {
     try {
-      await navigator.clipboard.writeText(ORGANIZATION_INFO.bankAccount.accountNumber);
-      setCopiedAccount(true);
-      window.setTimeout(() => setCopiedAccount(false), 2000);
+      await navigator.clipboard.writeText(accountNumber);
+      setCopiedAccountId(id);
+      window.setTimeout(() => setCopiedAccountId((curr) => (curr === id ? null : curr)), 2000);
     } catch {
       // Ignore clipboard failures in restricted environments.
     }
   };
 
   useEffect(() => {
-    const sectionIds = ['home', 'about', 'vision-mission', 'partnership', 'funding'];
+    const sectionIds = ['home', 'about', 'vision-mission', 'partnership', 'gallery', 'funding'];
     const handleScroll = () => {
       const marker = window.scrollY + 180;
       let current = 'home';
@@ -249,9 +250,6 @@ export default function App() {
                   </div>
                 </article>
               </div>
-              <p className="mt-3.5 text-center text-[11.5px] text-[#737b87]">
-                Representative photographs shown — select the camera icon on any image to upload your official photograph.
-              </p>
             </div>
           </div>
         </section>
@@ -308,20 +306,10 @@ export default function App() {
                 <p className="mt-2 text-[11.5px] font-medium tracking-[0.06em] text-[#a88339]">
                   {copy.visionMission.missionScriptures}
                 </p>
-                <p className="mt-3.5 max-w-[48ch] text-[14.5px] leading-[1.7] text-[#4a5565] [text-wrap:balance]">
-                  {copy.visionMission.missionStatement}
-                </p>
-                <ul className="mx-auto mt-6 w-full max-w-[390px] space-y-2.5 text-left text-[13.5px] leading-relaxed text-[#5c6573]">
-                  {copy.visionMission.missionBullets.map((point) => (
-                    <li key={point} className="flex items-start gap-2.5">
-                      <span
-                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#c7a359]"
-                        aria-hidden="true"
-                      />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="mt-4 max-w-[48ch] space-y-3.5 text-[14.5px] leading-[1.74] text-[#4a5565] [text-wrap:balance]">
+                  <p>{copy.visionMission.missionStatement}</p>
+                  <p>{copy.visionMission.missionParagraph2}</p>
+                </div>
               </article>
             </div>
 
@@ -405,6 +393,15 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        {/* Ministry Photo Gallery Section */}
+        <GallerySection
+          eyebrow={copy.gallery.eyebrow}
+          heading={copy.gallery.heading}
+          subheading={copy.gallery.subheading}
+          emptyHint={copy.gallery.emptyHint}
+          replaceText={copy.photoSlot.replaceButton}
+        />
 
         {/* How We Are Funded & Financial Partnership Section */}
         <section
@@ -540,36 +537,35 @@ export default function App() {
                     <span>FINANCIAL CONTRIBUTIONS</span>
                   </div>
 
-                  <dl className="mt-3.5 space-y-2.5 text-sm">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/10 pb-2">
-                      <dt className="text-xs text-slate-400">Account Name</dt>
-                      <dd className="font-serif text-[16px] font-semibold text-white">
-                        {ORGANIZATION_INFO.bankAccount.accountName}
-                      </dd>
-                    </div>
-                    <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/10 pb-2">
-                      <dt className="text-xs text-slate-400">Bank Name</dt>
-                      <dd className="font-serif text-[16px] font-semibold text-white">
-                        {ORGANIZATION_INFO.bankAccount.bankName}
-                      </dd>
-                    </div>
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-                      <dt className="text-xs text-slate-400">Bank A/C</dt>
-                      <dd className="flex items-center gap-2.5">
-                        <span className="font-serif text-[20px] font-semibold tracking-wider text-[#d5b672] tabular-nums">
-                          {ORGANIZATION_INFO.bankAccount.accountNumber}
-                        </span>
+                  <div className="mt-4 space-y-3">
+                    {ORGANIZATION_INFO.bankAccounts.map((acct) => (
+                      <div
+                        key={acct.id}
+                        className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2.5"
+                      >
+                        <div className="min-w-0">
+                          <p className="text-[11px] font-semibold tracking-[0.06em] text-slate-300 uppercase">
+                            {acct.bankName}
+                          </p>
+                          <p className="mt-0.5 font-serif text-[18px] font-semibold tracking-wider text-[#d5b672] tabular-nums">
+                            {acct.accountNumber}
+                          </p>
+                          <p className="truncate text-[11.5px] text-slate-300/90">
+                            {acct.accountName}
+                          </p>
+                        </div>
                         <button
                           type="button"
-                          onClick={handleCopyAccount}
-                          className="inline-flex min-h-8 items-center gap-1 rounded-md border border-[#d5b672]/40 bg-[#193355] px-2.5 py-1 text-[11px] font-semibold text-white transition-colors hover:border-[#d5b672] hover:bg-[#20406a]"
+                          onClick={() => handleCopyAccount(acct.id, acct.accountNumber)}
+                          aria-label={`Copy ${acct.bankName} account number`}
+                          className="inline-flex min-h-8 shrink-0 items-center gap-1 rounded-md border border-[#d5b672]/40 bg-[#193355] px-2.5 py-1 text-[11px] font-semibold text-white transition-colors hover:border-[#d5b672] hover:bg-[#20406a]"
                         >
                           <Copy className="h-3 w-3 text-[#d5b672]" aria-hidden="true" />
-                          <span>{copiedAccount ? 'Copied' : 'Copy'}</span>
+                          <span>{copiedAccountId === acct.id ? 'Copied' : 'Copy'}</span>
                         </button>
-                      </dd>
-                    </div>
-                  </dl>
+                      </div>
+                    ))}
+                  </div>
 
                   <button
                     type="button"

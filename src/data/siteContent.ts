@@ -47,24 +47,59 @@ export const DEMO_MEDIA_ASSETS = {
   mentorPortrait: '/src/assets/images/mentor_portrait_1798013293089.jpg',
 } as const;
 
+export interface BankAccountInfo {
+  id: string;
+  bankName: string;
+  accountNumber: string;
+  accountName: string;
+}
+
 export const ORGANIZATION_INFO = {
   name: 'Christ Heritage International',
   acronym: 'CHI',
   identity: 'Pentecostal-based faith body of Christ',
   visioner: "Pastor Sa'amo Shagbaor James",
   spiritualFather: 'Pastor John Wanda',
-  spiritualFatherMinistry: 'School of the Spirit Prayer and Prophetic Ministry',
+  spiritualFatherMinistry: 'School of the Spirit Prophetic and Prayer Ministry',
   spiritualFatherLocation: 'Wukari, Taraba State, Nigeria',
+  spiritualCoveringFull:
+    'School of the Spirit Prophetic and Prayer Ministry, Wukari, Taraba State, Nigeria',
   phoneDisplay: '08169220071',
   phoneHref: 'tel:+2348169220071',
   whatsappDisplay: '08125992862',
   whatsappNumberE164: '2348125992862',
   whatsappHref: 'https://wa.me/2348125992862',
+  socials: {
+    facebookPage: 'Christ Heritage International',
+    facebookAccount: "James Sa'amo",
+    instagramHandle: '@jamessaamo',
+    instagramHref: 'https://www.instagram.com/jamessaamo/',
+  },
   bankAccount: {
     accountName: "SA'AMO JAMES",
     bankName: 'Zenith Bank',
     accountNumber: '4212103773',
   },
+  bankAccounts: [
+    {
+      id: 'zenith',
+      bankName: 'Zenith Bank',
+      accountNumber: '4212103773',
+      accountName: "SA'AMO JAMES",
+    },
+    {
+      id: 'opay',
+      bankName: 'OPay',
+      accountNumber: '8169220071',
+      accountName: "Sa'amo Shagbaor James",
+    },
+    {
+      id: 'moniepoint',
+      bankName: 'Moniepoint',
+      accountNumber: '8169220071',
+      accountName: "Sa'amo Shagbaor James",
+    },
+  ] as BankAccountInfo[],
 } as const;
 
 export const PARTNER_GROUPS = [
@@ -220,7 +255,7 @@ export const SEARCH_ENTRIES: SearchEntry[] = [
     title: 'Pastor John Wanda — Spiritual Father',
     category: 'Spiritual Covering',
     snippet:
-      'School of the Spirit Prayer and Prophetic Ministry, Wukari, Taraba State, Nigeria.',
+      'School of the Spirit Prophetic and Prayer Ministry, Wukari, Taraba State, Nigeria.',
     action: { type: 'section', target: 'about' },
   },
   {
@@ -248,6 +283,14 @@ export const SEARCH_ENTRIES: SearchEntry[] = [
     action: { type: 'section', target: 'vision-mission' },
   },
   {
+    id: 's-gallery',
+    title: 'Ministry Photo Gallery',
+    category: 'Gallery',
+    snippet:
+      'Moments from worship, outreach, fellowship, and ministry gatherings at Christ Heritage International.',
+    action: { type: 'section', target: 'gallery' },
+  },
+  {
     id: 's-what-we-do',
     title: 'What We Do',
     category: 'Ministry Focus',
@@ -273,10 +316,10 @@ export const SEARCH_ENTRIES: SearchEntry[] = [
   },
   {
     id: 's-bank',
-    title: 'Financial Contributions — Zenith Bank 4212103773',
+    title: 'Financial Contributions — Zenith Bank, OPay & Moniepoint',
     category: 'How We Are Funded',
     snippet:
-      "Account Name: SA'AMO JAMES · Bank: Zenith Bank · Account Number: 4212103773 · Revelation 3:8 · Mark 16:15.",
+      "Zenith Bank: 4212103773 (SA'AMO JAMES) · OPay: 8169220071 (Sa'amo Shagbaor James) · Moniepoint: 8169220071 (Sa'amo Shagbaor James) · Revelation 3:8.",
     action: { type: 'modal', modal: 'donate' },
   },
   {
@@ -313,10 +356,10 @@ export const SEARCH_ENTRIES: SearchEntry[] = [
   },
   {
     id: 's-contact',
-    title: 'Contact & WhatsApp — 08169220071 / 08125992862',
+    title: 'Contact, Prayer & Social Media',
     category: 'Contact',
     snippet:
-      'Phone: 08169220071 · WhatsApp: 08125992862 · Reach Christ Heritage International directly.',
+      "Phone: 08169220071 · WhatsApp: 08125992862 · Facebook Page: Christ Heritage International · Facebook: James Sa'amo · Instagram: @jamessaamo.",
     action: { type: 'modal', modal: 'contact' },
   },
 ];
