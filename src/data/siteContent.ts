@@ -45,6 +45,7 @@ export const DEMO_MEDIA_ASSETS = {
   heritageCommunity: '/assets/chi/heritage-outreach.jpg',
   visionerPortrait: '/assets/chi/visioner-saamo.jpg',
   mentorPortrait: '/assets/chi/mentor-wanda.jpg',
+  galleryWorship: '/assets/chi/gallery-worship.jpg',
   galleryPrayer: '/assets/chi/gallery-prayer.jpg',
   galleryFellowship: '/assets/chi/gallery-fellowship.jpg',
   galleryChildren: '/assets/chi/gallery-children.jpg',

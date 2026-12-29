@@ -15,10 +15,10 @@ const GALLERY_SLOTS: GallerySlotConfig[] = [
   {
     id: 'gallery-1',
     title: 'Worship & Fellowship',
-    caption: 'Gathered together in joyful worship and unity.',
-    defaultUrl: DEMO_MEDIA_ASSETS.heroCongregation,
+    caption: 'Gathered together in heartfelt worship and unity.',
+    defaultUrl: DEMO_MEDIA_ASSETS.galleryWorship,
     aspectClass: 'aspect-[4/3]',
-    objectPositionClass: 'object-[center_22%]',
+    objectPositionClass: 'object-[center_20%]',
   },
   {
     id: 'gallery-2',
