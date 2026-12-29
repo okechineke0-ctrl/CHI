@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Camera, Expand, RotateCcw, Upload, X } from 'lucide-react';
+import { Expand, X } from 'lucide-react';
 import { DEMO_MEDIA_ASSETS } from '../data/siteContent';
-import { deletePhoto, loadPhoto, savePhoto } from '../utils/photoStore';
-import { validateImageFile } from '../utils/validation';
 
 export interface GallerySlotConfig {
   id: string;
@@ -66,142 +64,31 @@ const GALLERY_SLOTS: GallerySlotConfig[] = [
 
 interface GalleryCardProps {
   slot: GallerySlotConfig;
-  replaceText: string;
   onInspect: (title: string, caption: string, src: string) => void;
 }
 
-function GalleryCard({ slot, replaceText, onInspect }: GalleryCardProps) {
-  const [customUrl, setCustomUrl] = useState<string | null>(null);
-  const [isDragging, setIsDragging] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    let active = true;
-    loadPhoto(slot.id).then((stored) => {
-      if (active && stored) setCustomUrl(stored);
-    });
-    return () => {
-      active = false;
-    };
-  }, [slot.id]);
-
-  const activeSrc = customUrl || slot.defaultUrl;
-
-  const handleFile = (file: File | null | undefined) => {
-    if (!file) return;
-    setError(null);
-    const check = validateImageFile(file);
-    if (!check.valid) {
-      setError(check.error ?? 'Unable to load image.');
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = async () => {
-      if (typeof reader.result !== 'string') {
-        setError('Could not read the selected image.');
-        return;
-      }
-      setCustomUrl(reader.result);
-      await savePhoto(slot.id, reader.result);
-    };
-    reader.onerror = () => setError('Could not read the selected image.');
-    reader.readAsDataURL(file);
-  };
-
-  const handleReset = async () => {
-    setError(null);
-    setCustomUrl(null);
-    await deletePhoto(slot.id);
-  };
-
-  const inputId = `gallery-input-${slot.id}`;
-
+function GalleryCard({ slot, onInspect }: GalleryCardProps) {
   return (
-    <figure
-      className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#e9e2d5] bg-white shadow-[0_6px_22px_rgba(10,27,48,0.04)] transition-shadow duration-200 hover:shadow-[0_12px_30px_rgba(10,27,48,0.08)]"
-      onDragOver={(e) => {
-        e.preventDefault();
-        setIsDragging(true);
-      }}
-      onDragLeave={(e) => {
-        if (e.currentTarget.contains(e.relatedTarget as Node | null)) return;
-        setIsDragging(false);
-      }}
-      onDrop={(e) => {
-        e.preventDefault();
-        setIsDragging(false);
-        handleFile(e.dataTransfer.files?.[0]);
-      }}
-    >
-      <input
-        id={inputId}
-        type="file"
-        accept="image/jpeg,image/png,image/webp,image/avif"
-        onChange={(e) => {
-          handleFile(e.target.files?.[0]);
-          e.target.value = '';
-        }}
-        className="sr-only"
-        aria-label={`Upload photo for ${slot.title}`}
-      />
-
-      <div
-        className={`relative ${slot.aspectClass} w-full overflow-hidden bg-[#f5f1e9] ${
-          isDragging ? 'ring-2 ring-inset ring-[#c7a359]' : ''
-        }`}
-      >
+    <figure className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#e9e2d5] bg-white shadow-[0_6px_22px_rgba(10,27,48,0.04)] transition-shadow duration-200 hover:shadow-[0_12px_30px_rgba(10,27,48,0.08)]">
+      <div className={`relative ${slot.aspectClass} w-full overflow-hidden bg-[#f5f1e9]`}>
         <button
           type="button"
-          onClick={() => onInspect(slot.title, slot.caption, activeSrc)}
+          onClick={() => onInspect(slot.title, slot.caption, slot.defaultUrl)}
           className="block h-full w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c7a359]"
           aria-label={`View ${slot.title} full size`}
         >
           <img
-            src={activeSrc}
+            src={slot.defaultUrl}
             alt={slot.title}
             className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${slot.objectPositionClass}`}
           />
+          <span
+            className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex h-8 w-8 items-center justify-center rounded-md bg-[#0a1b30]/75 text-white opacity-0 backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100"
+            aria-hidden="true"
+          >
+            <Expand className="h-3.5 w-3.5" />
+          </span>
         </button>
-
-        {isDragging && (
-          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-[#0a1b30]/70 text-white backdrop-blur-[2px]">
-            <Upload className="h-5 w-5 text-[#d5b672]" aria-hidden="true" />
-            <span className="text-xs font-semibold tracking-wide">Drop photo to replace</span>
-          </div>
-        )}
-
-        <div className="absolute right-2.5 bottom-2.5 flex items-center gap-1.5 sm:opacity-0 sm:transition-opacity sm:duration-200 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
-          <button
-            type="button"
-            onClick={() => onInspect(slot.title, slot.caption, activeSrc)}
-            aria-label={`Enlarge ${slot.title}`}
-            title="View photo"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-[#0a1b30]/82 text-white backdrop-blur-xs transition-colors hover:bg-[#c7a359] hover:text-[#0a1b30]"
-          >
-            <Expand className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-
-          <label
-            htmlFor={inputId}
-            title={`${replaceText} ${slot.title}`}
-            className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-md bg-[#0a1b30]/82 px-2.5 text-[11px] font-semibold text-white backdrop-blur-xs transition-colors hover:bg-[#c7a359] hover:text-[#0a1b30]"
-          >
-            <Camera className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{replaceText}</span>
-          </label>
-
-          {customUrl && (
-            <button
-              type="button"
-              onClick={handleReset}
-              aria-label={`Reset ${slot.title}`}
-              title="Restore default photo"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-white/92 text-[#0a1b30] backdrop-blur-xs transition-colors hover:bg-red-700 hover:text-white"
-            >
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
-          )}
-        </div>
       </div>
 
       <figcaption className="flex flex-1 flex-col justify-between px-4 py-3.5">
@@ -213,11 +100,6 @@ function GalleryCard({ slot, replaceText, onInspect }: GalleryCardProps) {
             {slot.caption}
           </p>
         </div>
-        {error && (
-          <p role="alert" className="mt-2 text-xs font-medium text-red-700">
-            {error}
-          </p>
-        )}
       </figcaption>
     </figure>
   );
@@ -227,16 +109,14 @@ interface GallerySectionProps {
   eyebrow: string;
   heading: string;
   subheading: string;
-  emptyHint: string;
-  replaceText: string;
+  emptyHint?: string;
+  replaceText?: string;
 }
 
 export function GallerySection({
   eyebrow,
   heading,
   subheading,
-  emptyHint,
-  replaceText,
 }: GallerySectionProps) {
   const [selected, setSelected] = useState<{
     title: string;
@@ -276,13 +156,10 @@ export function GallerySection({
             <GalleryCard
               key={slot.id}
               slot={slot}
-              replaceText={replaceText}
               onInspect={(title, caption, src) => setSelected({ title, caption, src })}
             />
           ))}
         </div>
-
-        <p className="mt-6 text-center text-[12px] text-[#737b87]">{emptyHint}</p>
       </div>
 
       {selected && (

@@ -6,8 +6,8 @@ interface BrandLogoProps {
 }
 
 /**
- * Renders the user-uploaded Christ Heritage International logo directly from
- * /assets/aistudio/grok_1797948166317_65e0f5ad.jpg.
+ * Renders the official Christ Heritage International emblem from
+ * /assets/chi/logo.jpg.
  */
 export function BrandLogo({ variant = 'header', customLogoUrl }: BrandLogoProps) {
   const src = customLogoUrl || LOGO_ASSET_PATH;
@@ -15,7 +15,7 @@ export function BrandLogo({ variant = 'header', customLogoUrl }: BrandLogoProps)
   if (variant === 'footer') {
     return (
       <div className="inline-flex items-center gap-3.5">
-        <div className="flex h-14 w-16 shrink-0 items-center justify-center rounded-lg bg-white p-1.5 shadow-sm ring-1 ring-[#c9a55c]/40">
+        <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1 shadow-sm ring-1 ring-[#c9a55c]/45">
           <img
             src={src}
             alt="Christ Heritage International emblem"
@@ -36,7 +36,7 @@ export function BrandLogo({ variant = 'header', customLogoUrl }: BrandLogoProps)
 
   return (
     <div className="inline-flex items-center gap-2 sm:gap-2.5 xl:gap-3 shrink-0">
-      <div className="flex h-9 w-11 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white sm:h-10 sm:w-12 xl:h-11 xl:w-14">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-0.5 sm:h-11 sm:w-11 xl:h-12 xl:w-12">
         <img
           src={src}
           alt="Christ Heritage International logo"

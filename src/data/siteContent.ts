@@ -38,7 +38,7 @@ export type ModalKey =
   | 'privacy'
   | 'terms';
 
-export const LOGO_ASSET_PATH = '/assets/aistudio/grok_1797948166317_65e0f5ad.jpg';
+export const LOGO_ASSET_PATH = '/assets/chi/logo.jpg';
 
 export const DEMO_MEDIA_ASSETS = {
   heroCongregation: '/assets/chi/hero-worship.jpg',
