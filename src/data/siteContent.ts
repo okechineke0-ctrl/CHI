@@ -41,10 +41,14 @@ export type ModalKey =
 export const LOGO_ASSET_PATH = '/assets/aistudio/grok_1797948166317_65e0f5ad.jpg';
 
 export const DEMO_MEDIA_ASSETS = {
-  heroCongregation: '/src/assets/images/hero_congregation_1798013293384.jpg',
-  heritageCommunity: '/src/assets/images/heritage_community_1798013294957.jpg',
-  visionerPortrait: '/src/assets/images/visioner_portrait_1798013294851.jpg',
-  mentorPortrait: '/src/assets/images/mentor_portrait_1798013293089.jpg',
+  heroCongregation: '/assets/chi/hero-worship.jpg',
+  heritageCommunity: '/assets/chi/heritage-outreach.jpg',
+  visionerPortrait: '/assets/chi/visioner-saamo.jpg',
+  mentorPortrait: '/assets/chi/mentor-wanda.jpg',
+  galleryPrayer: '/assets/chi/gallery-prayer.jpg',
+  galleryFellowship: '/assets/chi/gallery-fellowship.jpg',
+  galleryChildren: '/assets/chi/gallery-children.jpg',
+  galleryPreaching: '/assets/chi/gallery-preaching.jpg',
 } as const;
 
 export interface BankAccountInfo {

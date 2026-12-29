@@ -10,50 +10,57 @@ export interface GallerySlotConfig {
   caption: string;
   defaultUrl: string;
   aspectClass: string;
+  objectPositionClass: string;
 }
 
 const GALLERY_SLOTS: GallerySlotConfig[] = [
   {
     id: 'gallery-1',
-    title: 'Worship & Prayer',
-    caption: 'Gathered in unity, worship, and intercession.',
+    title: 'Worship & Fellowship',
+    caption: 'Gathered together in joyful worship and unity.',
     defaultUrl: DEMO_MEDIA_ASSETS.heroCongregation,
     aspectClass: 'aspect-[4/3]',
+    objectPositionClass: 'object-[center_22%]',
   },
   {
     id: 'gallery-2',
-    title: 'Community Fellowship',
-    caption: 'Growing together in wisdom, stature, and favour.',
-    defaultUrl: DEMO_MEDIA_ASSETS.heritageCommunity,
+    title: 'Prayer & Intercession',
+    caption: 'Seeking the face of God in fervent corporate prayer.',
+    defaultUrl: DEMO_MEDIA_ASSETS.galleryPrayer,
     aspectClass: 'aspect-[4/3]',
+    objectPositionClass: 'object-[center_25%]',
   },
   {
     id: 'gallery-3',
-    title: 'Outreach & Compassion',
-    caption: 'Reaching orphanages, widows, and rural communities.',
+    title: 'Children & Community Outreach',
+    caption: 'Extending love and practical care to the next generation.',
     defaultUrl: DEMO_MEDIA_ASSETS.heritageCommunity,
     aspectClass: 'aspect-[4/3]',
+    objectPositionClass: 'object-[center_25%]',
   },
   {
     id: 'gallery-4',
-    title: 'Discipleship & Word',
-    caption: 'Equipping believers to reflect Christ in everyday life.',
-    defaultUrl: DEMO_MEDIA_ASSETS.heroCongregation,
+    title: 'Ministry Fellowship',
+    caption: 'Walking in unity, spiritual heritage, and mutual honour.',
+    defaultUrl: DEMO_MEDIA_ASSETS.galleryFellowship,
     aspectClass: 'aspect-[4/3]',
+    objectPositionClass: 'object-[center_18%]',
   },
   {
     id: 'gallery-5',
-    title: 'Leadership & Mentorship',
-    caption: 'Walking in spiritual heritage and accountability.',
-    defaultUrl: DEMO_MEDIA_ASSETS.visionerPortrait,
+    title: 'Care & Compassion',
+    caption: 'Visiting families and sharing Christlike love (James 1:27).',
+    defaultUrl: DEMO_MEDIA_ASSETS.galleryChildren,
     aspectClass: 'aspect-[4/3]',
+    objectPositionClass: 'object-[center_22%]',
   },
   {
     id: 'gallery-6',
-    title: 'Spiritual Covering',
-    caption: 'Honouring spiritual fatherhood and prayer covering.',
-    defaultUrl: DEMO_MEDIA_ASSETS.mentorPortrait,
+    title: 'Preaching & Teaching',
+    caption: 'Equipping believers through the Word and truth.',
+    defaultUrl: DEMO_MEDIA_ASSETS.galleryPreaching,
     aspectClass: 'aspect-[4/3]',
+    objectPositionClass: 'object-[center_20%]',
   },
 ];
 
@@ -152,11 +159,7 @@ function GalleryCard({ slot, replaceText, onInspect }: GalleryCardProps) {
           <img
             src={activeSrc}
             alt={slot.title}
-            className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${
-              slot.id === 'gallery-5' || slot.id === 'gallery-6'
-                ? 'object-top'
-                : 'object-center'
-            }`}
+            className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${slot.objectPositionClass}`}
           />
         </button>
 
