@@ -399,8 +399,7 @@ export default function App() {
           eyebrow={copy.gallery.eyebrow}
           heading={copy.gallery.heading}
           subheading={copy.gallery.subheading}
-          emptyHint={copy.gallery.emptyHint}
-          replaceText={copy.photoSlot.replaceButton}
+          onExplore={() => setActiveModal('explore')}
         />
 
         {/* How We Are Funded & Financial Partnership Section */}

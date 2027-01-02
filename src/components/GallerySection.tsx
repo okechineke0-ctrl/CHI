@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Expand, X } from 'lucide-react';
+import { ArrowRight, Expand, Images, X } from 'lucide-react';
 import { DEMO_MEDIA_ASSETS } from '../data/siteContent';
 
 export interface GallerySlotConfig {
@@ -111,12 +111,14 @@ interface GallerySectionProps {
   subheading: string;
   emptyHint?: string;
   replaceText?: string;
+  onExplore?: () => void;
 }
 
 export function GallerySection({
   eyebrow,
   heading,
   subheading,
+  onExplore,
 }: GallerySectionProps) {
   const [selected, setSelected] = useState<{
     title: string;
@@ -160,6 +162,23 @@ export function GallerySection({
             />
           ))}
         </div>
+
+        {onExplore && (
+          <div className="mt-10 flex justify-center">
+            <button
+              type="button"
+              onClick={onExplore}
+              className="group inline-flex min-h-11 items-center gap-2.5 rounded-md bg-[#0a1b30] px-7 py-2.5 text-[13.5px] font-semibold text-white shadow-[0_8px_22px_rgba(10,27,48,0.16)] transition-all hover:bg-[#16345c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c7a359]"
+            >
+              <Images className="h-4 w-4 text-[#d5b672]" aria-hidden="true" />
+              <span>Explore</span>
+              <ArrowRight
+                className="h-4 w-4 text-[#d5b672] transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </button>
+          </div>
+        )}
       </div>
 
       {selected && (

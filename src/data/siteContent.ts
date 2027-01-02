@@ -35,8 +35,90 @@ export type ModalKey =
   | 'search'
   | 'events'
   | 'resources'
+  | 'explore'
   | 'privacy'
   | 'terms';
+
+export interface ExplorePhotoItem {
+  id: string;
+  src: string;
+  title: string;
+  caption: string;
+  objectPositionClass: string;
+}
+
+export const EXPLORE_GALLERY_PHOTOS: ExplorePhotoItem[] = [
+  {
+    id: 'explore-01',
+    src: '/assets/explore/explore-01.jpg',
+    title: 'Ministry & National Impact',
+    caption: 'Rev. Dr. Jerry J. Okoye — kingdom leadership and service.',
+    objectPositionClass: 'object-[center_18%]',
+  },
+  {
+    id: 'explore-02',
+    src: '/assets/explore/explore-02.jpg',
+    title: 'Service & Dedication',
+    caption: 'Pastor Sa’amo Shagbaor James in joyful service.',
+    objectPositionClass: 'object-[center_18%]',
+  },
+  {
+    id: 'explore-03',
+    src: '/assets/explore/explore-03.jpg',
+    title: 'Herald of Hope',
+    caption: 'Proclaiming the message of faith and restoration.',
+    objectPositionClass: 'object-center',
+  },
+  {
+    id: 'explore-04',
+    src: '/assets/explore/explore-04.jpg',
+    title: 'Pastor John Wanda',
+    caption: 'Spiritual Father — School of the Spirit Prophetic and Prayer Ministry.',
+    objectPositionClass: 'object-[center_16%]',
+  },
+  {
+    id: 'explore-05',
+    src: '/assets/explore/explore-05.jpg',
+    title: 'Rev. Dr. Jerry J. Okoye',
+    caption: 'Honouring kingdom voices and fellowship.',
+    objectPositionClass: 'object-[center_16%]',
+  },
+  {
+    id: 'explore-06',
+    src: '/assets/explore/explore-06.jpg',
+    title: 'Ministry Fellowship',
+    caption: 'Walking in unity, spiritual heritage, and mutual honour.',
+    objectPositionClass: 'object-[center_18%]',
+  },
+  {
+    id: 'explore-07',
+    src: '/assets/explore/explore-07.jpg',
+    title: 'Care & Compassion',
+    caption: 'Sharing Christlike love with children and families (James 1:27).',
+    objectPositionClass: 'object-[center_20%]',
+  },
+  {
+    id: 'explore-08',
+    src: '/assets/explore/explore-08.jpg',
+    title: 'Worship & Preaching',
+    caption: 'Pastor John Wanda ministering the Word from the pulpit.',
+    objectPositionClass: 'object-[center_18%]',
+  },
+  {
+    id: 'explore-09',
+    src: '/assets/explore/explore-09.jpg',
+    title: 'Children & Community Outreach',
+    caption: 'Reaching the next generation with hope and practical support.',
+    objectPositionClass: 'object-[center_24%]',
+  },
+  {
+    id: 'explore-10',
+    src: '/assets/explore/explore-10.jpg',
+    title: 'Word & Praise',
+    caption: 'Grounded in Scripture, worship, and joyful fellowship.',
+    objectPositionClass: 'object-[center_18%]',
+  },
+];
 
 export const LOGO_ASSET_PATH = '/assets/chi/logo.jpg';
 
@@ -294,6 +376,14 @@ export const SEARCH_ENTRIES: SearchEntry[] = [
     snippet:
       'Moments from worship, outreach, fellowship, and ministry gatherings at Christ Heritage International.',
     action: { type: 'section', target: 'gallery' },
+  },
+  {
+    id: 's-explore',
+    title: 'Explore Photo Archive',
+    category: 'Gallery',
+    snippet:
+      'Browse all 10 photographs from outreach, leadership, fellowship, worship, and ministry gatherings.',
+    action: { type: 'modal', modal: 'explore' },
   },
   {
     id: 's-what-we-do',

@@ -3,7 +3,10 @@ import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Copy,
+  Expand,
   HeartHandshake,
   Landmark,
   MessageCircle,
@@ -13,6 +16,7 @@ import {
 } from 'lucide-react';
 import {
   buildWhatsAppLink,
+  EXPLORE_GALLERY_PHOTOS,
   ModalKey,
   ORGANIZATION_INFO,
   OUTREACH_FOCUS_AREAS,
@@ -270,6 +274,8 @@ export function SiteModals({
           </div>
         </ModalContainer>
       );
+    case 'explore':
+      return <ExploreGalleryModal onClose={onClose} />;
     case 'search':
       return (
         <SearchModal
@@ -742,5 +748,137 @@ function SearchModal({
         )}
       </div>
     </ModalContainer>
+  );
+}
+
+function ExploreGalleryModal({ onClose }: { onClose: () => void }) {
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const total = EXPLORE_GALLERY_PHOTOS.length;
+
+  useEffect(() => {
+    if (selectedIndex === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowRight') {
+        setSelectedIndex((prev) => (prev === null ? 0 : (prev + 1) % total));
+      } else if (e.key === 'ArrowLeft') {
+        setSelectedIndex((prev) => (prev === null ? 0 : (prev - 1 + total) % total));
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedIndex, total]);
+
+  const activePhoto =
+    selectedIndex !== null ? EXPLORE_GALLERY_PHOTOS[selectedIndex] : null;
+
+  return (
+    <>
+      <ModalContainer
+        title="Explore Photos"
+        subtitle={`${total} photographs from Christ Heritage International fellowship, leadership, outreach, and worship.`}
+        onClose={onClose}
+        maxWidthClass="max-w-5xl"
+      >
+        <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:gap-4">
+          {EXPLORE_GALLERY_PHOTOS.map((photo, index) => (
+            <figure
+              key={photo.id}
+              className="group flex flex-col overflow-hidden rounded-xl border border-[#e9e2d5] bg-[#faf8f4] shadow-[0_4px_14px_rgba(10,27,48,0.04)] transition-shadow hover:shadow-[0_10px_24px_rgba(10,27,48,0.08)]"
+            >
+              <button
+                type="button"
+                onClick={() => setSelectedIndex(index)}
+                aria-label={`View ${photo.title} full size`}
+                className="relative aspect-[4/3] w-full cursor-pointer overflow-hidden bg-[#f0ebe2] text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c7a359]"
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.title}
+                  loading="lazy"
+                  className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04] ${photo.objectPositionClass}`}
+                />
+                <span
+                  className="pointer-events-none absolute right-2 bottom-2 inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#0a1b30]/75 text-white opacity-0 backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100"
+                  aria-hidden="true"
+                >
+                  <Expand className="h-3.5 w-3.5" />
+                </span>
+              </button>
+              <figcaption className="px-3 py-2.5">
+                <p className="font-serif text-[13.5px] font-semibold leading-snug text-[#0a1b30]">
+                  {photo.title}
+                </p>
+                <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-relaxed text-[#5c6573]">
+                  {photo.caption}
+                </p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </ModalContainer>
+
+      {activePhoto && selectedIndex !== null && (
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-[#071424]/92 p-4 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          aria-label={activePhoto.title}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSelectedIndex(null);
+          }}
+        >
+          <div className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-white/10 bg-[#0b1f38] shadow-2xl">
+            <button
+              type="button"
+              onClick={() => setSelectedIndex(null)}
+              aria-label="Close photo view"
+              className="absolute top-3 right-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#071424]/80 text-white transition-colors hover:bg-[#c7a359] hover:text-[#0a1b30]"
+            >
+              <X className="h-5 w-5" aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setSelectedIndex((selectedIndex - 1 + total) % total)}
+              aria-label="Previous photo"
+              className="absolute top-1/2 left-3 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#071424]/80 text-white transition-colors hover:bg-[#c7a359] hover:text-[#0a1b30]"
+            >
+              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setSelectedIndex((selectedIndex + 1) % total)}
+              aria-label="Next photo"
+              className="absolute top-1/2 right-3 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#071424]/80 text-white transition-colors hover:bg-[#c7a359] hover:text-[#0a1b30]"
+            >
+              <ChevronRight className="h-5 w-5" aria-hidden="true" />
+            </button>
+
+            <div className="flex max-h-[74vh] items-center justify-center bg-[#071424]">
+              <img
+                src={activePhoto.src}
+                alt={activePhoto.title}
+                className="max-h-[74vh] w-full object-contain"
+              />
+            </div>
+
+            <div className="flex items-center justify-between gap-4 border-t border-white/10 px-6 py-4 text-white">
+              <div>
+                <h3 className="font-serif text-lg font-semibold">
+                  {activePhoto.title}
+                </h3>
+                <p className="mt-0.5 text-sm text-slate-300">
+                  {activePhoto.caption}
+                </p>
+              </div>
+              <span className="shrink-0 text-xs font-medium tracking-wider text-[#d5b672] tabular-nums">
+                {selectedIndex + 1} / {total}
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
